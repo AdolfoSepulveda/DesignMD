@@ -54,6 +54,10 @@
             <input type="text" id="brand-hex-input" value="2563EB" class="hex-input input" maxlength="6" placeholder="2563EB" oninput="syncFromHex(this.value)" />
           </div>
           <button class="btn btn-primary btn-md" onclick="generateBrandPalette()">Generar paleta</button>
+          <label class="checkbox-label" title="Usa el color hexadecimal exacto como base de la paleta, en lugar del tono con mejor contraste WCAG.">
+            <input type="checkbox" id="use-exact-base" class="input-checkbox" checked onchange="onExactBaseToggle()" />
+            <span>Usar color exacto como base</span>
+          </label>
           <button class="btn btn-secondary btn-md" id="reset-btn" onclick="resetBrand()" style="display:none">Restaurar original</button>
         </div>
 
@@ -1654,6 +1658,15 @@ Cuando uses este archivo como contexto, incluye al inicio del prompt:
       return 950;
     }
 
+    // Find the step whose generated value matches the exact input color
+    function findExactStep(palette, hex) {
+      const target = hex.replace('#', '').toUpperCase();
+      for (const step of [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]) {
+        if (String(palette[step]).replace('#', '').toUpperCase() === target) return step;
+      }
+      return null;
+    }
+
     /* =============================================
        BRAND TOKEN MAPPING
        Mirrors the same logic as the grey scale:
@@ -1752,7 +1765,9 @@ Cuando uses este archivo como contexto, incluye al inicio del prompt:
       hex = '#' + hex.toUpperCase();
 
       const palette   = generatePalette(hex);
-      const baseStep  = findAccessibleStep(palette);
+      const exactCb   = document.getElementById('use-exact-base');
+      const exactStep = (exactCb && exactCb.checked) ? findExactStep(palette, hex) : null;
+      const baseStep  = exactStep !== null ? exactStep : findAccessibleStep(palette);
       const tokens    = buildBrandTokens(palette, baseStep);
       const ratio     = contrastRatio(palette[baseStep], '#FFFFFF');
 
@@ -1769,7 +1784,7 @@ Cuando uses este archivo como contexto, incluye al inicio del prompt:
 
       renderPaletteSwatches(palette, baseStep);
       renderTokensGrid(tokens, palette, baseStep);
-      renderContrastNotice(palette, baseStep, ratio);
+      renderContrastNotice(palette, baseStep, ratio, exactStep !== null);
       updateMdContent(tokens, palette);
 
       document.getElementById('brand-palette-preview').style.display = 'block';
@@ -1828,20 +1843,30 @@ Cuando uses este archivo como contexto, incluye al inicio del prompt:
       });
     }
 
-    function renderContrastNotice(palette, baseStep, ratio) {
+    function renderContrastNotice(palette, baseStep, ratio, useExact) {
       const notice = document.getElementById('contrast-notice');
       const passes = ratio >= 4.5;
       notice.style.display = 'flex';
       notice.className = 'callout ' + (passes ? 'success' : 'warning');
+      let detail;
+      if (passes) {
+        detail = `Pasa WCAG AA (≥4.5:1). Se usa <code>${palette[baseStep]}</code> como <code>--bg-brand</code>.`;
+      } else if (useExact) {
+        detail = `No pasa WCAG AA con texto blanco. Se usó tu color exacto (<code>${palette[baseStep]}</code>) como base.`;
+      } else {
+        detail = `No pasa WCAG AA. Se usó el tono más oscuro disponible (<code>${palette[baseStep]}</code>). Considera ajustar el color de entrada.`;
+      }
       notice.innerHTML = `
         <span style="font-size:14px;flex-shrink:0">${passes ? '✓' : '⚠'}</span>
         <span>
           <strong>Contraste botón primario con texto blanco: ${ratio.toFixed(2)}:1</strong> — 
-          ${passes
-            ? `Pasa WCAG AA (≥4.5:1). Se usa <code>${palette[baseStep]}</code> como <code>--bg-brand</code>.`
-            : `No pasa WCAG AA. Se usó el tono más oscuro disponible (<code>${palette[baseStep]}</code>). Considera ajustar el color de entrada.`}
+          ${detail}
         </span>
       `;
+    }
+
+    function onExactBaseToggle() {
+      if (currentPalette) generateBrandPalette();
     }
 
     async function applyBrand() {
@@ -2054,6 +2079,7 @@ ${cssVars}
       document.getElementById('reset-btn').style.display = 'none';
       document.getElementById('brand-hex-input').value = '2563EB';
       document.getElementById('brand-color-picker').value = '#2563EB';
+      const exactCb = document.getElementById('use-exact-base'); if (exactCb) exactCb.checked = true;
       
       // Reset all inline styles back to original CSS
       const root = document.documentElement;
