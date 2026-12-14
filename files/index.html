@@ -1045,6 +1045,7 @@ Los tokens semánticos brand se usan **únicamente** en elementos de acción o a
 | `--bg-brand` | `#2563EB` | Fondo brand — botón primario, elementos de acción |
 | `--bg-brand-light` | `#f5f7f9` | Fondo brand claro — tarjetas seleccionadas, backgrounds de estados |
 | `--bg-brand-hover` | `#ebeef5` | Hover de elementos brand |
+| `--border-brand-light` | `#ebeef5` | Borde brand extra claro — contornos sutiles de marca |
 | `--border-brand` | `#d0d9ec` | Borde brand default — tabs activos, tarjetas seleccionadas |
 | `--border-brand-hover` | `#a1b5e3` | Borde brand en hover |
 | `--border-brand-active` | `#6289df` | Borde brand en estado active/focus |
@@ -1071,6 +1072,7 @@ Los tokens semánticos brand se usan **únicamente** en elementos de acción o a
   --bg-brand-light: #f5f7f9;
   --bg-brand-hover: #ebeef5;
   --bg-brand-subtle: #ebeef5;
+  --border-brand-light: #ebeef5;
   --border-brand: #d0d9ec;
   --border-brand-hover: #a1b5e3;
   --border-brand-active: #6289df;
@@ -1625,6 +1627,7 @@ Pendiente de revisión en Figma. Comportamiento provisional:
   --bg-brand-light: #f5f7f9;
   --bg-brand-hover: #ebeef5;
   --bg-brand-subtle: #ebeef5;
+  --border-brand-light: #ebeef5;
   --border-brand: #d0d9ec;
   --border-brand-hover: #a1b5e3;
   --border-brand-active: #6289df;
@@ -1874,6 +1877,7 @@ Cuando uses este archivo como contexto, incluye al inicio del prompt:
         '--bg-brand-light':       palette[50],
         '--bg-brand-hover':       palette[100],
         '--bg-brand-subtle':      palette[100],
+        '--border-brand-light':   palette[100],
         '--border-brand':         palette[200],
         '--border-brand-hover':   palette[300],
         '--border-brand-active':  palette[400],
@@ -1978,6 +1982,7 @@ Cuando uses este archivo como contexto, incluye al inicio del prompt:
         ['--bg-brand',            'Fondo brand (botón primario, elementos de acción)'],
         ['--bg-brand-light',      'Fondo brand claro (fondos de tarjetas seleccionadas, states)'],
         ['--bg-brand-hover',      'Fondo hover de elementos brand'],
+        ['--border-brand-light',  'Borde brand extra claro (contornos sutiles)'],
         ['--border-brand',        'Borde brand default (tabs activos, cards seleccionadas)'],
         ['--border-brand-hover',  'Borde brand hover'],
         ['--border-brand-active', 'Borde brand active/focus'],
@@ -2086,7 +2091,7 @@ Cuando uses este archivo como contexto, incluye al inicio del prompt:
       if (pre) {
         let txt = pre.innerText;
         txt = txt.replace(/\n\s*--brand-\d+:.*;?/g, '');
-        const sem = ['--bg-brand','--bg-brand-light','--bg-brand-hover','--bg-brand-subtle','--border-brand','--border-brand-hover','--border-brand-active','--border-brand-strong','--text-brand','--text-brand-subtle'];
+        const sem = ['--bg-brand','--bg-brand-light','--bg-brand-hover','--bg-brand-subtle','--border-brand-light','--border-brand','--border-brand-hover','--border-brand-active','--border-brand-strong','--text-brand','--text-brand-subtle'];
         sem.forEach(k => { const re = new RegExp('\\n\\s*' + k.replace(/[-/\\^$*+?.()|[\]{}]/g,'\\$&') + ':.*;?', 'g'); txt = txt.replace(re, ''); });
 
         const insertAt = txt.lastIndexOf('}');
@@ -2098,6 +2103,7 @@ Cuando uses este archivo como contexto, incluye al inicio del prompt:
             `  --bg-brand-light: ${currentTokens['--bg-brand-light']};`,
             `  --bg-brand-hover: ${currentTokens['--bg-brand-hover']};`,
             `  --bg-brand-subtle: ${currentTokens['--bg-brand-subtle']};`,
+            `  --border-brand-light: ${currentTokens['--border-brand-light']};`,
             `  --border-brand: ${currentTokens['--border-brand']};`,
             `  --border-brand-hover: ${currentTokens['--border-brand-hover']};`,
             `  --border-brand-active: ${currentTokens['--border-brand-active']};`,
@@ -2140,6 +2146,7 @@ Cuando uses este archivo como contexto, incluye al inicio del prompt:
         ['--bg-brand',           tokens['--bg-brand'],           'Fondo brand — botón primario, elementos de acción'],
         ['--bg-brand-light',     tokens['--bg-brand-light'],     'Fondo brand claro — tarjetas seleccionadas, backgrounds de estados'],
         ['--bg-brand-hover',     tokens['--bg-brand-hover'],     'Hover de elementos brand'],
+        ['--border-brand-light', tokens['--border-brand-light'], 'Borde brand extra claro — contornos sutiles de marca'],
         ['--border-brand',       tokens['--border-brand'],       'Borde brand default — tabs activos, tarjetas seleccionadas'],
         ['--border-brand-hover', tokens['--border-brand-hover'], 'Borde brand en hover'],
         ['--border-brand-active',tokens['--border-brand-active'],'Borde brand en estado active/focus'],
@@ -2264,7 +2271,7 @@ ${cssVars}
         '--brand-50', '--brand-100', '--brand-200', '--brand-300', '--brand-400',
         '--brand-500', '--brand-600', '--brand-700', '--brand-800', '--brand-900', '--brand-950',
         '--bg-brand', '--bg-brand-light', '--bg-brand-hover', '--bg-brand-subtle',
-        '--border-brand', '--border-brand-hover', '--border-brand-active', '--border-brand-strong',
+        '--border-brand-light', '--border-brand', '--border-brand-hover', '--border-brand-active', '--border-brand-strong',
         '--text-brand', '--text-brand-subtle',
         '--button-primary', '--button-primary-hover', '--button-primary-pressed',
         '--button-primary-disabled-bg', '--button-primary-disabled-text'

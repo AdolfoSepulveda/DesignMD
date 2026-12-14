@@ -35,6 +35,7 @@ function buildBrandMdSection(tokens, palette) {
     ['--bg-brand', tokens['--bg-brand'], 'Fondo brand — botón primario, elementos de acción'],
     ['--bg-brand-light', tokens['--bg-brand-light'], 'Fondo brand claro — tarjetas seleccionadas, backgrounds de estados'],
     ['--bg-brand-hover', tokens['--bg-brand-hover'], 'Hover de elementos brand'],
+    ['--border-brand-light', tokens['--border-brand-light'], 'Borde brand extra claro — contornos sutiles de marca'],
     ['--border-brand', tokens['--border-brand'], 'Borde brand default — tabs activos, tarjetas seleccionadas'],
     ['--border-brand-hover', tokens['--border-brand-hover'], 'Borde brand en hover'],
     ['--border-brand-active', tokens['--border-brand-active'], 'Borde brand en estado active/focus'],
@@ -139,7 +140,7 @@ function updateStylesCss(palette, tokens) {
     
     // remove existing brand lines
     let cleaned = inside.replace(/\n\s*--brand-\d+:.*;?/g, '');
-    const semkeys = ['--bg-brand', '--bg-brand-light', '--bg-brand-hover', '--bg-brand-subtle', '--border-brand', '--border-brand-hover', '--border-brand-active', '--border-brand-strong', '--text-brand', '--text-brand-subtle'];
+    const semkeys = ['--bg-brand', '--bg-brand-light', '--bg-brand-hover', '--bg-brand-subtle', '--border-brand-light', '--border-brand', '--border-brand-hover', '--border-brand-active', '--border-brand-strong', '--text-brand', '--text-brand-subtle'];
     semkeys.forEach(k => {
       const re = new RegExp('\\n\\s*' + k.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&') + ':.*;?', 'g');
       cleaned = cleaned.replace(re, '');
@@ -153,6 +154,7 @@ function updateStylesCss(palette, tokens) {
       `  --bg-brand-light: ${tokens['--bg-brand-light']};`,
       `  --bg-brand-hover: ${tokens['--bg-brand-hover']};`,
       `  --bg-brand-subtle: ${tokens['--bg-brand-subtle']};`,
+      `  --border-brand-light: ${tokens['--border-brand-light']};`,
       `  --border-brand: ${tokens['--border-brand']};`,
       `  --border-brand-hover: ${tokens['--border-brand-hover']};`,
       `  --border-brand-active: ${tokens['--border-brand-active']};`,

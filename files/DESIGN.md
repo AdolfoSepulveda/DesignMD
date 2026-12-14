@@ -151,6 +151,7 @@ Los tokens semánticos brand se usan **únicamente** en elementos de acción o a
 | `--bg-brand` | `#2563EB` | Fondo brand — botón primario, elementos de acción |
 | `--bg-brand-light` | `#f5f7f9` | Fondo brand claro — tarjetas seleccionadas, backgrounds de estados |
 | `--bg-brand-hover` | `#ebeef5` | Hover de elementos brand |
+| `--border-brand-light` | `#ebeef5` | Borde brand extra claro — contornos sutiles de marca |
 | `--border-brand` | `#d0d9ec` | Borde brand default — tabs activos, tarjetas seleccionadas |
 | `--border-brand-hover` | `#a1b5e3` | Borde brand en hover |
 | `--border-brand-active` | `#6289df` | Borde brand en estado active/focus |
@@ -177,6 +178,7 @@ Los tokens semánticos brand se usan **únicamente** en elementos de acción o a
   --bg-brand-light: #f5f7f9;
   --bg-brand-hover: #ebeef5;
   --bg-brand-subtle: #ebeef5;
+  --border-brand-light: #ebeef5;
   --border-brand: #d0d9ec;
   --border-brand-hover: #a1b5e3;
   --border-brand-active: #6289df;
