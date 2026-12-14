@@ -6,6 +6,7 @@
   <title>Design System — Style Reference</title>
   <link rel="stylesheet" href="styles.css" />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/iconoir-font@7.11.3/dist/styles.css" />
 </head>
 <body>
 
@@ -656,6 +657,79 @@
       </div>
     </section>
 
+    <!-- ===================== ICONOGRAFÍA ===================== -->
+    <section class="ds-section">
+      <h2 class="section-title">Iconografía</h2>
+      <p class="section-subdesc">Set único: <strong>Iconoir</strong> (iconoir.com), estilo outline sobre grid nativo de 24×24. En el proyecto: <code>&lt;i class="iconoir-search"&gt;&lt;/i&gt;</code>. El color hereda del texto (<code>currentColor</code>), así que se controla con los tokens de texto, nunca con hex directo.</p>
+
+      <div class="subsection-label">Escala de tamaños</div>
+      <div class="icon-scale">
+        <div class="icon-scale-item"><i class="iconoir-search icon-xs" aria-hidden="true"></i><span>--icon-xs<br>12px</span></div>
+        <div class="icon-scale-item"><i class="iconoir-search icon-sm" aria-hidden="true"></i><span>--icon-sm<br>16px</span></div>
+        <div class="icon-scale-item"><i class="iconoir-search icon-md" aria-hidden="true"></i><span>--icon-md<br>20px</span></div>
+        <div class="icon-scale-item"><i class="iconoir-search icon-lg" aria-hidden="true"></i><span>--icon-lg<br>24px</span></div>
+        <div class="icon-scale-item"><i class="iconoir-search icon-xl" aria-hidden="true"></i><span>--icon-xl<br>32px</span></div>
+      </div>
+
+      <div class="subsection-label" style="margin-top:var(--spacing-xl)">Uso por contexto</div>
+      <div class="icon-scale">
+        <button class="btn btn-primary btn-md"><i class="iconoir-download icon-sm" aria-hidden="true"></i>Exportar</button>
+        <button class="btn btn-secondary btn-md"><i class="iconoir-filter icon-sm" aria-hidden="true"></i>Filtrar</button>
+        <button class="btn btn-secondary btn-md"><i class="iconoir-edit-pencil icon-sm" aria-hidden="true"></i>Editar</button>
+        <button class="btn btn-error btn-md"><i class="iconoir-bin icon-sm" aria-hidden="true"></i>Eliminar</button>
+        <button class="btn btn-secondary btn-md" aria-label="Más opciones"><i class="iconoir-more-horiz icon-md" aria-hidden="true"></i></button>
+      </div>
+
+      <div class="subsection-label" id="icon-top-label" style="margin-top:var(--spacing-xl);display:none">Más usados</div>
+      <div class="icon-grid" id="icon-top-grid" style="display:none"></div>
+
+      <div class="subsection-label" style="margin-top:var(--spacing-xl)">Muestra del set</div>
+      <div class="icon-toolbar">
+        <input type="text" id="icon-search" class="input icon-search" placeholder="Buscar en todo el set (1385) — ej. home, calendar…" oninput="filterIcons(this.value)" />
+        <span class="icon-copy-hint">Haz clic en un icono para copiar su clase</span>
+      </div>
+      <p class="icon-results-status" id="icon-status" style="display:none"></p>
+      <div class="icon-grid" id="icon-grid">
+        <div class="icon-cell" data-icon="iconoir-home" role="button" tabindex="0" title="Copiar iconoir-home" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-home icon-lg" aria-hidden="true"></i><span class="icon-cell-name">home</span></div>
+        <div class="icon-cell" data-icon="iconoir-search" role="button" tabindex="0" title="Copiar iconoir-search" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-search icon-lg" aria-hidden="true"></i><span class="icon-cell-name">search</span></div>
+        <div class="icon-cell" data-icon="iconoir-bell" role="button" tabindex="0" title="Copiar iconoir-bell" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-bell icon-lg" aria-hidden="true"></i><span class="icon-cell-name">bell</span></div>
+        <div class="icon-cell" data-icon="iconoir-mail" role="button" tabindex="0" title="Copiar iconoir-mail" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-mail icon-lg" aria-hidden="true"></i><span class="icon-cell-name">mail</span></div>
+        <div class="icon-cell" data-icon="iconoir-download" role="button" tabindex="0" title="Copiar iconoir-download" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-download icon-lg" aria-hidden="true"></i><span class="icon-cell-name">download</span></div>
+        <div class="icon-cell" data-icon="iconoir-bin" role="button" tabindex="0" title="Copiar iconoir-bin" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-bin icon-lg" aria-hidden="true"></i><span class="icon-cell-name">bin</span></div>
+        <div class="icon-cell" data-icon="iconoir-edit-pencil" role="button" tabindex="0" title="Copiar iconoir-edit-pencil" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-edit-pencil icon-lg" aria-hidden="true"></i><span class="icon-cell-name">edit-pencil</span></div>
+        <div class="icon-cell" data-icon="iconoir-copy" role="button" tabindex="0" title="Copiar iconoir-copy" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-copy icon-lg" aria-hidden="true"></i><span class="icon-cell-name">copy</span></div>
+        <div class="icon-cell" data-icon="iconoir-check-circle" role="button" tabindex="0" title="Copiar iconoir-check-circle" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-check-circle icon-lg" aria-hidden="true"></i><span class="icon-cell-name">check-circle</span></div>
+        <div class="icon-cell" data-icon="iconoir-info-circle" role="button" tabindex="0" title="Copiar iconoir-info-circle" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-info-circle icon-lg" aria-hidden="true"></i><span class="icon-cell-name">info-circle</span></div>
+        <div class="icon-cell" data-icon="iconoir-clock" role="button" tabindex="0" title="Copiar iconoir-clock" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-clock icon-lg" aria-hidden="true"></i><span class="icon-cell-name">clock</span></div>
+        <div class="icon-cell" data-icon="iconoir-calendar" role="button" tabindex="0" title="Copiar iconoir-calendar" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-calendar icon-lg" aria-hidden="true"></i><span class="icon-cell-name">calendar</span></div>
+        <div class="icon-cell" data-icon="iconoir-filter" role="button" tabindex="0" title="Copiar iconoir-filter" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-filter icon-lg" aria-hidden="true"></i><span class="icon-cell-name">filter</span></div>
+        <div class="icon-cell" data-icon="iconoir-sort" role="button" tabindex="0" title="Copiar iconoir-sort" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-sort icon-lg" aria-hidden="true"></i><span class="icon-cell-name">sort</span></div>
+        <div class="icon-cell" data-icon="iconoir-eye" role="button" tabindex="0" title="Copiar iconoir-eye" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-eye icon-lg" aria-hidden="true"></i><span class="icon-cell-name">eye</span></div>
+        <div class="icon-cell" data-icon="iconoir-settings" role="button" tabindex="0" title="Copiar iconoir-settings" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-settings icon-lg" aria-hidden="true"></i><span class="icon-cell-name">settings</span></div>
+        <div class="icon-cell" data-icon="iconoir-profile-circle" role="button" tabindex="0" title="Copiar iconoir-profile-circle" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-profile-circle icon-lg" aria-hidden="true"></i><span class="icon-cell-name">profile-circle</span></div>
+        <div class="icon-cell" data-icon="iconoir-group" role="button" tabindex="0" title="Copiar iconoir-group" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-group icon-lg" aria-hidden="true"></i><span class="icon-cell-name">group</span></div>
+        <div class="icon-cell" data-icon="iconoir-folder" role="button" tabindex="0" title="Copiar iconoir-folder" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-folder icon-lg" aria-hidden="true"></i><span class="icon-cell-name">folder</span></div>
+        <div class="icon-cell" data-icon="iconoir-page" role="button" tabindex="0" title="Copiar iconoir-page" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-page icon-lg" aria-hidden="true"></i><span class="icon-cell-name">page</span></div>
+        <div class="icon-cell" data-icon="iconoir-database" role="button" tabindex="0" title="Copiar iconoir-database" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-database icon-lg" aria-hidden="true"></i><span class="icon-cell-name">database</span></div>
+        <div class="icon-cell" data-icon="iconoir-graph-up" role="button" tabindex="0" title="Copiar iconoir-graph-up" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-graph-up icon-lg" aria-hidden="true"></i><span class="icon-cell-name">graph-up</span></div>
+        <div class="icon-cell" data-icon="iconoir-coins" role="button" tabindex="0" title="Copiar iconoir-coins" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-coins icon-lg" aria-hidden="true"></i><span class="icon-cell-name">coins</span></div>
+        <div class="icon-cell" data-icon="iconoir-credit-card" role="button" tabindex="0" title="Copiar iconoir-credit-card" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-credit-card icon-lg" aria-hidden="true"></i><span class="icon-cell-name">credit-card</span></div>
+        <div class="icon-cell" data-icon="iconoir-bank" role="button" tabindex="0" title="Copiar iconoir-bank" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-bank icon-lg" aria-hidden="true"></i><span class="icon-cell-name">bank</span></div>
+        <div class="icon-cell" data-icon="iconoir-building" role="button" tabindex="0" title="Copiar iconoir-building" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-building icon-lg" aria-hidden="true"></i><span class="icon-cell-name">building</span></div>
+        <div class="icon-cell" data-icon="iconoir-lock" role="button" tabindex="0" title="Copiar iconoir-lock" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-lock icon-lg" aria-hidden="true"></i><span class="icon-cell-name">lock</span></div>
+        <div class="icon-cell" data-icon="iconoir-shield" role="button" tabindex="0" title="Copiar iconoir-shield" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-shield icon-lg" aria-hidden="true"></i><span class="icon-cell-name">shield</span></div>
+        <div class="icon-cell" data-icon="iconoir-link" role="button" tabindex="0" title="Copiar iconoir-link" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-link icon-lg" aria-hidden="true"></i><span class="icon-cell-name">link</span></div>
+        <div class="icon-cell" data-icon="iconoir-share-ios" role="button" tabindex="0" title="Copiar iconoir-share-ios" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-share-ios icon-lg" aria-hidden="true"></i><span class="icon-cell-name">share-ios</span></div>
+        <div class="icon-cell" data-icon="iconoir-refresh" role="button" tabindex="0" title="Copiar iconoir-refresh" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-refresh icon-lg" aria-hidden="true"></i><span class="icon-cell-name">refresh</span></div>
+        <div class="icon-cell" data-icon="iconoir-log-out" role="button" tabindex="0" title="Copiar iconoir-log-out" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-log-out icon-lg" aria-hidden="true"></i><span class="icon-cell-name">log-out</span></div>
+        <div class="icon-cell" data-icon="iconoir-plus" role="button" tabindex="0" title="Copiar iconoir-plus" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-plus icon-lg" aria-hidden="true"></i><span class="icon-cell-name">plus</span></div>
+        <div class="icon-cell" data-icon="iconoir-more-horiz" role="button" tabindex="0" title="Copiar iconoir-more-horiz" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-more-horiz icon-lg" aria-hidden="true"></i><span class="icon-cell-name">more-horiz</span></div>
+        <div class="icon-cell" data-icon="iconoir-star" role="button" tabindex="0" title="Copiar iconoir-star" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-star icon-lg" aria-hidden="true"></i><span class="icon-cell-name">star</span></div>
+        <div class="icon-cell" data-icon="iconoir-heart" role="button" tabindex="0" title="Copiar iconoir-heart" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-heart icon-lg" aria-hidden="true"></i><span class="icon-cell-name">heart</span></div>
+      </div>
+      <div class="icon-grid" id="icon-grid-results" style="display:none"></div>
+    </section>
+
     <!-- ===================== CSS VARIABLES ===================== -->
     <section class="ds-section">
       <h2 class="section-title">CSS Custom Properties</h2>
@@ -764,6 +838,13 @@
                0 2px 4px -1px rgba(0, 0, 0, 0.04);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08),
                0 4px 6px -2px rgba(0, 0, 0, 0.04);
+
+  /* Iconografía */
+  --icon-xs: 12px;
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --icon-lg: 24px;
+  --icon-xl: 32px;
 }
 ```
 </pre>
@@ -854,7 +935,7 @@ El sistema usa dos capas de color: **primitivos** (la paleta base) y **semántic
 | `--bg-presionado` | `#E2E8F0` | gris-200 | Estado active/pressed de elementos interactivos |
 | `--bg-deshabilitado` | `#F1F5F9` | gris-100 | Fondo de campos y botones en estado disabled |
 | `--bg-accion` | `#475569` | gris-600 | Fondos de acciones secundarias específicas |
-| `--bg-brand` | `#2563EB` | brand-600 | Botón primario, elementos de marca |
+| `--bg-brand` | `#2563EB` | brand-500 | Botón primario, elementos de marca |
 | `--bg-exito` | `#F0FDF5` | exito-50 | Fondo de alertas y badges de éxito |
 | `--bg-error` | `#FEF2F2` | error-50 | Fondo de alertas y mensajes de error |
 | `--bg-alerta` | `#FEF9E8` | alerta-50 | Fondo de alertas de advertencia |
@@ -1131,6 +1212,73 @@ No usar `--radius-full` en componentes con padding mayor a `--spacing-md`, ya qu
 | `--shadow-sm` | `0 1px 2px rgba(0, 0, 0, 0.05)` | Hover de inputs y componentes interactivos |
 | `--shadow-md` | `0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04)` | Tarjetas, paneles elevados |
 | `--shadow-lg` | `0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04)` | Modales, dropdowns |
+
+---
+
+## Iconografía
+
+Set único de iconos: **Iconoir** (iconoir.com). Estilo outline sobre grid nativo de 24×24. No se mezcla con ningún otro set de iconos.
+
+### Fuente y carga
+
+- CDN (webfont): `https://cdn.jsdelivr.net/npm/iconoir-font@7.11.3/dist/styles.css`
+- Uso: `&lt;i class="iconoir-search"&gt;&lt;/i&gt;` — la clase es siempre `iconoir-` + el nombre del icono. Los nombres están en iconoir.com.
+
+### Estilo
+
+- Solo variante **outline**. Nunca iconos rellenos ni multicolor.
+- El trazo viene definido por el set: no se modifica ni se escala de forma independiente.
+- No mezclar con otros sets (Material, FontAwesome, Feather, etc.).
+- No usar emojis como iconos.
+
+### Escala de tamaños
+
+| Token | Valor | Uso |
+|-------|-------|-----|
+| `--icon-xs` | `12px` | Junto a texto extra-small y badges |
+| `--icon-sm` | `16px` | Junto a texto body, en inputs y botones sm |
+| `--icon-md` | `20px` | Botones y UI por defecto |
+| `--icon-lg` | `24px` | Navegación, títulos, alertas (tamaño nativo) |
+| `--icon-xl` | `32px` | Estados vacíos y elementos destacados |
+
+### Color
+
+El icono hereda el color del texto (`currentColor`). Usar siempre tokens semánticos, nunca hex directo.
+
+| Contexto | Token |
+|----------|-------|
+| Icono por defecto | `--text-default` |
+| Icono secundario o tenue | `--text-subtle` |
+| Sobre fondo brand o de color | `--text-onColor` |
+| Estados | `--text-exito`, `--text-error`, `--text-alerta`, `--text-info` |
+
+### Alineación y espaciado
+
+- Icono + texto: contenedor `display: inline-flex; align-items: center;`.
+- Separación icono↔texto: el mismo gap del componente — `--spacing-xxs` (4px) en sm, `--spacing-xs` (8px) en md y lg.
+- Icono dentro de un botón: usar el gap del botón, sin márgenes manuales.
+
+### Usos incorrectos
+
+| Incorrecto | Correcto |
+|------------|----------|
+| Iconos rellenos o de otros sets | Outline de Iconoir |
+| `color: #EF4444` | `color: var(--text-error)` |
+| Ancho y alto distintos (icono deformado) | Clase `--icon-*` (siempre cuadrado) |
+| Emoji como icono | Icono de Iconoir (`iconoir-check-circle`) |
+| Icono sin texto y sin `aria-label` | Añadir un `aria-label` descriptivo |
+
+### CSS — Variables de iconografía
+
+```css
+:root {
+  --icon-xs: 12px;
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --icon-lg: 24px;
+  --icon-xl: 32px;
+}
+```
 
 ---
 
@@ -1510,6 +1658,13 @@ Pendiente de revisión en Figma. Comportamiento provisional:
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+
+  /* Iconografía */
+  --icon-xs: 12px;
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --icon-lg: 24px;
+  --icon-xl: 32px;
 
   /* Tipografía */
   --font-family: 'Figtree', system-ui, sans-serif;
@@ -2055,8 +2210,25 @@ ${cssVars}
         text = text + brandSection;
       }
 
+      // Mantener sincronizada la fila --bg-brand de la tabla "Semánticos — Background"
+      const baseStep = findBrandBaseStep(palette, tokens);
+      text = text.replace(
+        /^\|\s*`--bg-brand`\s*\|[^\n]*Botón primario, elementos de marca[^\n]*$/m,
+        `| \`--bg-brand\` | \`${tokens['--bg-brand']}\` | brand-${baseStep} | Botón primario, elementos de marca |`
+      );
+
       pre.innerText = text;
       addOrUpdateLineNumbers(pre);
+    }
+
+    // Devuelve el step de la escala brand cuyo color coincide con --bg-brand (su primitivo)
+    function findBrandBaseStep(palette, tokens) {
+      const target = tokens['--bg-brand'];
+      const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+      for (const s of steps) {
+        if (palette && palette[s] === target) return s;
+      }
+      return 500;
     }
 
     /* =============================================
@@ -2072,8 +2244,14 @@ ${cssVars}
       if (idx !== -1) {
         const after = text.indexOf('\n---\n\n## ', idx + brandMarker.length);
         text = after !== -1 ? text.slice(0, idx) + text.slice(after) : text.slice(0, idx);
-        pre.innerText = text;
       }
+      // Restaurar la fila --bg-brand de "Semánticos — Background" al valor por defecto
+      text = text.replace(
+        /^\|\s*`--bg-brand`\s*\|[^\n]*Botón primario, elementos de marca[^\n]*$/m,
+        '| `--bg-brand` | `#2563EB` | brand-500 | Botón primario, elementos de marca |'
+      );
+      pre.innerText = text;
+      addOrUpdateLineNumbers(pre);
       document.getElementById('brand-palette-preview').style.display = 'none';
       document.getElementById('reset-btn').style.display = 'none';
       document.getElementById('brand-hex-input').value = '2563EB';
@@ -2155,6 +2333,167 @@ ${cssVars}
       });
     }
 
+    function copyIcon(cell) {
+      const icon = cell.dataset.icon;
+      if (!icon) return;
+      const snippet = `<i class="${icon}"></i>`;
+      const nameEl = cell.querySelector('.icon-cell-name');
+      if (nameEl && !cell.dataset.origName) cell.dataset.origName = nameEl.textContent;
+      const done = () => {
+        cell.classList.add('copied');
+        if (nameEl) nameEl.textContent = '¡Copiado!';
+        clearTimeout(cell._copyTimer);
+        cell._copyTimer = setTimeout(() => {
+          cell.classList.remove('copied');
+          if (nameEl && cell.dataset.origName) nameEl.textContent = cell.dataset.origName;
+        }, 1200);
+        reportIconUsage(icon);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(snippet).then(done).catch(done);
+      } else {
+        done();
+      }
+    }
+
+    function iconCellKey(event, cell) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        copyIcon(cell);
+      }
+    }
+
+    // Registra el uso del icono en el servidor (ranking global "más usados").
+    function reportIconUsage(icon) {
+      try {
+        fetch('/api/icon-usage', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ icon })
+        }).catch(() => {});
+      } catch (e) { /* servidor no disponible */ }
+    }
+
+    function buildIconCell(icon) {
+      const cell = document.createElement('div');
+      cell.className = 'icon-cell';
+      cell.dataset.icon = icon;
+      cell.setAttribute('role', 'button');
+      cell.tabIndex = 0;
+      cell.title = 'Copiar ' + icon;
+      const i = document.createElement('i');
+      i.className = icon + ' icon-lg';
+      i.setAttribute('aria-hidden', 'true');
+      const span = document.createElement('span');
+      span.className = 'icon-cell-name';
+      span.textContent = icon.replace(/^iconoir-/, '');
+      cell.appendChild(i);
+      cell.appendChild(span);
+      cell.addEventListener('click', () => copyIcon(cell));
+      cell.addEventListener('keydown', e => iconCellKey(e, cell));
+      return cell;
+    }
+
+    // --- Buscador sobre el set completo de Iconoir (sin servidor) ---
+    const ICONOIR_CSS_URL = 'https://cdn.jsdelivr.net/npm/iconoir-font@7.11.3/dist/styles.css';
+    const ICON_RESULT_LIMIT = 240;
+    let iconoirNames = null;
+    let iconoirLoading = null;
+
+    function loadIconoirNames() {
+      if (iconoirNames) return Promise.resolve(iconoirNames);
+      if (iconoirLoading) return iconoirLoading;
+      iconoirLoading = fetch(ICONOIR_CSS_URL)
+        .then(r => r.text())
+        .then(css => {
+          const found = [];
+          const re = /\.(iconoir-[a-z0-9-]+)::before/g;
+          let m;
+          while ((m = re.exec(css)) !== null) found.push(m[1]);
+          iconoirNames = Array.from(new Set(found)).sort();
+          return iconoirNames;
+        })
+        .catch(() => { iconoirNames = []; return iconoirNames; });
+      return iconoirLoading;
+    }
+
+    function setIconStatus(text) {
+      const el = document.getElementById('icon-status');
+      if (!el) return;
+      el.textContent = text || '';
+      el.style.display = text ? '' : 'none';
+    }
+
+    function filterIcons(q) {
+      q = (q || '').trim().toLowerCase();
+      const curated = document.getElementById('icon-grid');
+      const results = document.getElementById('icon-grid-results');
+      if (!curated || !results) return;
+
+      // Sin búsqueda: mostrar solo los curados definidos en el diseño.
+      if (!q) {
+        curated.querySelectorAll('.icon-cell').forEach(cell => { cell.style.display = ''; });
+        curated.style.display = '';
+        results.style.display = 'none';
+        results.innerHTML = '';
+        setIconStatus('');
+        return;
+      }
+
+      curated.style.display = 'none';
+      results.style.display = '';
+      results.innerHTML = '';
+      setIconStatus('Buscando…');
+
+      loadIconoirNames().then(names => {
+        // Fallback sin red: filtrar solo los curados.
+        if (!names.length) {
+          results.style.display = 'none';
+          curated.style.display = '';
+          let visible = 0;
+          curated.querySelectorAll('.icon-cell').forEach(cell => {
+            const match = (cell.dataset.icon || '').toLowerCase().includes(q);
+            cell.style.display = match ? '' : 'none';
+            if (match) visible++;
+          });
+          setIconStatus(visible ? '' : 'No se encontraron iconos con ese nombre.');
+          return;
+        }
+        const matches = names.filter(n => n.includes(q));
+        if (!matches.length) {
+          setIconStatus('No se encontraron iconos con ese nombre.');
+          return;
+        }
+        const frag = document.createDocumentFragment();
+        matches.slice(0, ICON_RESULT_LIMIT).forEach(icon => frag.appendChild(buildIconCell(icon)));
+        results.appendChild(frag);
+        setIconStatus(
+          matches.length > ICON_RESULT_LIMIT
+            ? `Mostrando ${ICON_RESULT_LIMIT} de ${matches.length} resultados`
+            : `${matches.length} resultado${matches.length === 1 ? '' : 's'}`
+        );
+      });
+    }
+
+    // --- Más usados (global, vía servidor) ---
+    function renderTopIcons() {
+      fetch('/api/icon-usage/top?limit=12')
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          const list = data && Array.isArray(data.top) ? data.top : [];
+          const grid = document.getElementById('icon-top-grid');
+          const label = document.getElementById('icon-top-label');
+          if (!grid || !label) return;
+          const valid = list.filter(x => x && /^iconoir-[a-z0-9-]+$/.test(x.icon));
+          if (!valid.length) return;
+          grid.innerHTML = '';
+          valid.forEach(({ icon }) => grid.appendChild(buildIconCell(icon)));
+          grid.style.display = '';
+          label.style.display = '';
+        })
+        .catch(() => {});
+    }
+
     function addOrUpdateLineNumbers(pre) {
       if (!pre) return;
       const lines = pre.innerText.split('\n');
@@ -2184,6 +2523,7 @@ ${cssVars}
 
     document.addEventListener('DOMContentLoaded', function() {
       document.querySelectorAll('.code-block pre').forEach(p => addOrUpdateLineNumbers(p));
+      renderTopIcons();
     });
   </script>
 </body>

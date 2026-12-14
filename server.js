@@ -11,6 +11,23 @@ const url = require('url');
 const filesDir = path.join(__dirname, 'files');
 const port = process.env.PORT || 3001;
 
+// Ranking de iconos más usados (persistido en disco, compartido entre usuarios).
+const iconUsageFile = path.join(__dirname, 'icon-usage.json');
+const ICON_NAME_RE = /^iconoir-[a-z0-9-]+$/;
+let iconUsage = {};
+try {
+  const parsed = JSON.parse(fs.readFileSync(iconUsageFile, 'utf8'));
+  if (parsed && typeof parsed === 'object') iconUsage = parsed;
+} catch (e) { iconUsage = {}; }
+
+let iconUsageSaveTimer = null;
+function saveIconUsage() {
+  clearTimeout(iconUsageSaveTimer);
+  iconUsageSaveTimer = setTimeout(() => {
+    fs.writeFile(iconUsageFile, JSON.stringify(iconUsage, null, 2), 'utf8', () => {});
+  }, 400);
+}
+
 function buildBrandMdSection(tokens, palette) {
   const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
   const primitives = steps.map(s => `| \`--brand-${s}\` | \`${palette[s]}\` |`).join('\n');
@@ -62,6 +79,24 @@ ${cssVars}
 `;
 }
 
+function findBrandBaseStep(palette, tokens) {
+  const target = tokens['--bg-brand'];
+  const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+  for (const s of steps) {
+    if (palette && palette[s] === target) return s;
+  }
+  return 500;
+}
+
+// Mantiene sincronizada la fila --bg-brand de la tabla "Semánticos — Background"
+function syncBgBrandRow(md, tokens, palette) {
+  const baseStep = findBrandBaseStep(palette, tokens);
+  return md.replace(
+    /^\|\s*`--bg-brand`\s*\|[^\n]*Botón primario, elementos de marca[^\n]*$/m,
+    `| \`--bg-brand\` | \`${tokens['--bg-brand']}\` | brand-${baseStep} | Botón primario, elementos de marca |`
+  );
+}
+
 function updateDesignMdWithBrand(existingMd, tokens, palette) {
   const brandSection = buildBrandMdSection(tokens, palette);
   // Reemplaza la sección "## Tokens — Color de marca (Brand)"
@@ -69,12 +104,13 @@ function updateDesignMdWithBrand(existingMd, tokens, palette) {
   const brandEndMarker = "---"; // Busca el siguiente separador --- después de la sección brand
   const startIndex = existingMd.indexOf(brandStartMarker);
   if (startIndex === -1) {
-    return existingMd + "\n" + brandSection;
+    return syncBgBrandRow(existingMd + "\n" + brandSection, tokens, palette);
   }
   // Busca el siguiente --- después de la sección
   const nextSeparatorIndex = existingMd.indexOf(brandEndMarker, startIndex + brandStartMarker.length);
   const endIndex = nextSeparatorIndex === -1 ? existingMd.length : nextSeparatorIndex;
-  return existingMd.substring(0, startIndex) + brandSection + existingMd.substring(endIndex);
+  const result = existingMd.substring(0, startIndex) + brandSection + existingMd.substring(endIndex);
+  return syncBgBrandRow(result, tokens, palette);
 }
 
 function updateStylesCss(palette, tokens) {
@@ -175,6 +211,45 @@ const server = http.createServer((req, res) => {
         res.end(JSON.stringify({ ok: false, error: e.message }));
       }
     });
+    return;
+  }
+
+  // POST /api/icon-usage — registra el uso de un icono
+  if (req.method === 'POST' && req.url === '/api/icon-usage') {
+    let body = '';
+    req.on('data', chunk => body += chunk);
+    req.on('end', () => {
+      try {
+        const { icon } = JSON.parse(body);
+        if (typeof icon !== 'string' || !ICON_NAME_RE.test(icon)) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ ok: false, error: 'invalid icon name' }));
+          return;
+        }
+        iconUsage[icon] = (iconUsage[icon] || 0) + 1;
+        saveIconUsage();
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: true, icon, count: iconUsage[icon] }));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: false, error: e.message }));
+      }
+    });
+    return;
+  }
+
+  // GET /api/icon-usage/top?limit=12 — ranking de iconos más usados
+  if (req.method === 'GET' && req.url.startsWith('/api/icon-usage/top')) {
+    const query = url.parse(req.url, true).query;
+    let limit = parseInt(query.limit, 10);
+    if (!Number.isFinite(limit) || limit <= 0) limit = 12;
+    limit = Math.min(limit, 50);
+    const top = Object.entries(iconUsage)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, limit)
+      .map(([icon, count]) => ({ icon, count }));
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ ok: true, top }));
     return;
   }
 

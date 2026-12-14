@@ -25,7 +25,7 @@ El sistema usa dos capas de color: **primitivos** (la paleta base) y **semántic
 | `--bg-presionado` | `#E2E8F0` | gris-200 | Estado active/pressed de elementos interactivos |
 | `--bg-deshabilitado` | `#F1F5F9` | gris-100 | Fondo de campos y botones en estado disabled |
 | `--bg-accion` | `#475569` | gris-600 | Fondos de acciones secundarias específicas |
-| `--bg-brand` | `#55812c` | gris-950 | Botón primario, elementos de marca |
+| `--bg-brand` | `#2563EB` | brand-500 | Botón primario, elementos de marca |
 | `--bg-exito` | `#F0FDF5` | exito-50 | Fondo de alertas y badges de éxito |
 | `--bg-error` | `#FEF2F2` | error-50 | Fondo de alertas y mensajes de error |
 | `--bg-alerta` | `#FEF9E8` | alerta-50 | Fondo de alertas de advertencia |
@@ -190,428 +190,6 @@ Los tokens semánticos brand se usan **únicamente** en elementos de acción o a
   --button-primary-disabled-text: #CBD5E1;
 }
 ```
--------|-------|
-| `--brand-50` | `#f5f7f9` |
-| `--brand-100` | `#ebeef5` |
-| `--brand-200` | `#d0d9ec` |
-| `--brand-300` | `#a1b5e3` |
-| `--brand-400` | `#6289df` |
-| `--brand-500` | `#2563EB` |
-| `--brand-600` | `#174dc4` |
-| `--brand-700` | `#0f3c9f` |
-| `--brand-800` | `#0d2d72` |
-| `--brand-900` | `#0d204a` |
-| `--brand-950` | `#0a1429` |
-
-### Semánticos — Brand
-
-Los tokens semánticos brand se usan **únicamente** en elementos de acción o acento: tabs activos, tarjetas seleccionadas, botón primario, bordes de foco interactivo. **No usar en contenedores genéricos, fondos de página ni texto de lectura.**
-
-| Token | Valor | Uso |
-|-------|-------|-----|
-| `--bg-brand` | `#2563EB` | Fondo brand — botón primario, elementos de acción |
-| `--bg-brand-light` | `#f5f7f9` | Fondo brand claro — tarjetas seleccionadas, backgrounds de estados |
-| `--bg-brand-hover` | `#ebeef5` | Hover de elementos brand |
-| `--border-brand` | `#d0d9ec` | Borde brand default — tabs activos, tarjetas seleccionadas |
-| `--border-brand-hover` | `#a1b5e3` | Borde brand en hover |
-| `--border-brand-active` | `#6289df` | Borde brand en estado active/focus |
-| `--border-brand-strong` | `#2563EB` | Borde brand con énfasis máximo |
-| `--text-brand` | `#2563EB` | Texto brand — links activos, labels de acción |
-| `--text-brand-subtle` | `#6289df` | Texto brand tenue |
-
-### CSS — Variables brand
-
-```css
-:root {
-  --brand-50: #f5f7f9;
-  --brand-100: #ebeef5;
-  --brand-200: #d0d9ec;
-  --brand-300: #a1b5e3;
-  --brand-400: #6289df;
-  --brand-500: #2563EB;
-  --brand-600: #174dc4;
-  --brand-700: #0f3c9f;
-  --brand-800: #0d2d72;
-  --brand-900: #0d204a;
-  --brand-950: #0a1429;
-  --bg-brand: #2563EB;
-  --bg-brand-light: #f5f7f9;
-  --bg-brand-hover: #ebeef5;
-  --bg-brand-subtle: #ebeef5;
-  --border-brand: #d0d9ec;
-  --border-brand-hover: #a1b5e3;
-  --border-brand-active: #6289df;
-  --border-brand-strong: #2563EB;
-  --text-brand: #2563EB;
-  --text-brand-subtle: #6289df;
-  --button-primary: #2563EB;
-  --button-primary-hover: #174dc4;
-  --button-primary-pressed: #0f3c9f;
-  --button-primary-disabled-bg: #F1F5F9;
-  --button-primary-disabled-text: #CBD5E1;
-}
-```
--------|-------|
-| `--brand-50` | `#f5f7f9` |
-| `--brand-100` | `#ebeef5` |
-| `--brand-200` | `#d0d9ec` |
-| `--brand-300` | `#a1b5e3` |
-| `--brand-400` | `#6289df` |
-| `--brand-500` | `#2563EB` |
-| `--brand-600` | `#174dc4` |
-| `--brand-700` | `#0f3c9f` |
-| `--brand-800` | `#0d2d72` |
-| `--brand-900` | `#0d204a` |
-| `--brand-950` | `#0a1429` |
-
-### Semánticos — Brand
-
-Los tokens semánticos brand se usan **únicamente** en elementos de acción o acento: tabs activos, tarjetas seleccionadas, botón primario, bordes de foco interactivo. **No usar en contenedores genéricos, fondos de página ni texto de lectura.**
-
-| Token | Valor | Uso |
-|-------|-------|-----|
-| `--bg-brand` | `#2563EB` | Fondo brand — botón primario, elementos de acción |
-| `--bg-brand-light` | `#f5f7f9` | Fondo brand claro — tarjetas seleccionadas, backgrounds de estados |
-| `--bg-brand-hover` | `#ebeef5` | Hover de elementos brand |
-| `--border-brand` | `#d0d9ec` | Borde brand default — tabs activos, tarjetas seleccionadas |
-| `--border-brand-hover` | `#a1b5e3` | Borde brand en hover |
-| `--border-brand-active` | `#6289df` | Borde brand en estado active/focus |
-| `--border-brand-strong` | `#2563EB` | Borde brand con énfasis máximo |
-| `--text-brand` | `#2563EB` | Texto brand — links activos, labels de acción |
-| `--text-brand-subtle` | `#6289df` | Texto brand tenue |
-
-### CSS — Variables brand
-
-```css
-:root {
-  --brand-50: #f5f7f9;
-  --brand-100: #ebeef5;
-  --brand-200: #d0d9ec;
-  --brand-300: #a1b5e3;
-  --brand-400: #6289df;
-  --brand-500: #2563EB;
-  --brand-600: #174dc4;
-  --brand-700: #0f3c9f;
-  --brand-800: #0d2d72;
-  --brand-900: #0d204a;
-  --brand-950: #0a1429;
-  --bg-brand: #2563EB;
-  --bg-brand-light: #f5f7f9;
-  --bg-brand-hover: #ebeef5;
-  --bg-brand-subtle: #ebeef5;
-  --border-brand: #d0d9ec;
-  --border-brand-hover: #a1b5e3;
-  --border-brand-active: #6289df;
-  --border-brand-strong: #2563EB;
-  --text-brand: #2563EB;
-  --text-brand-subtle: #6289df;
-  --button-primary: #2563EB;
-  --button-primary-hover: #174dc4;
-  --button-primary-pressed: #0f3c9f;
-  --button-primary-disabled-bg: #F1F5F9;
-  --button-primary-disabled-text: #CBD5E1;
-}
-```
--------|-------|
-| `--brand-50` | `#f5f7f9` |
-| `--brand-100` | `#ebeef5` |
-| `--brand-200` | `#d0d9ec` |
-| `--brand-300` | `#a1b5e3` |
-| `--brand-400` | `#6289df` |
-| `--brand-500` | `#2563EB` |
-| `--brand-600` | `#174dc4` |
-| `--brand-700` | `#0f3c9f` |
-| `--brand-800` | `#0d2d72` |
-| `--brand-900` | `#0d204a` |
-| `--brand-950` | `#0a1429` |
-
-### Semánticos — Brand
-
-Los tokens semánticos brand se usan **únicamente** en elementos de acción o acento: tabs activos, tarjetas seleccionadas, botón primario, bordes de foco interactivo. **No usar en contenedores genéricos, fondos de página ni texto de lectura.**
-
-| Token | Valor | Uso |
-|-------|-------|-----|
-| `--bg-brand` | `#2563EB` | Fondo brand — botón primario, elementos de acción |
-| `--bg-brand-light` | `#f5f7f9` | Fondo brand claro — tarjetas seleccionadas, backgrounds de estados |
-| `--bg-brand-hover` | `#ebeef5` | Hover de elementos brand |
-| `--border-brand` | `#d0d9ec` | Borde brand default — tabs activos, tarjetas seleccionadas |
-| `--border-brand-hover` | `#a1b5e3` | Borde brand en hover |
-| `--border-brand-active` | `#6289df` | Borde brand en estado active/focus |
-| `--border-brand-strong` | `#2563EB` | Borde brand con énfasis máximo |
-| `--text-brand` | `#2563EB` | Texto brand — links activos, labels de acción |
-| `--text-brand-subtle` | `#6289df` | Texto brand tenue |
-
-### CSS — Variables brand
-
-```css
-:root {
-  --brand-50: #f5f7f9;
-  --brand-100: #ebeef5;
-  --brand-200: #d0d9ec;
-  --brand-300: #a1b5e3;
-  --brand-400: #6289df;
-  --brand-500: #2563EB;
-  --brand-600: #174dc4;
-  --brand-700: #0f3c9f;
-  --brand-800: #0d2d72;
-  --brand-900: #0d204a;
-  --brand-950: #0a1429;
-  --bg-brand: #2563EB;
-  --bg-brand-light: #f5f7f9;
-  --bg-brand-hover: #ebeef5;
-  --bg-brand-subtle: #ebeef5;
-  --border-brand: #d0d9ec;
-  --border-brand-hover: #a1b5e3;
-  --border-brand-active: #6289df;
-  --border-brand-strong: #2563EB;
-  --text-brand: #2563EB;
-  --text-brand-subtle: #6289df;
-  --button-primary: #2563EB;
-  --button-primary-hover: #174dc4;
-  --button-primary-pressed: #0f3c9f;
-  --button-primary-disabled-bg: #F1F5F9;
-  --button-primary-disabled-text: #CBD5E1;
-}
-```
--------|-------|
-| `--brand-50` | `#f5f7f9` |
-| `--brand-100` | `#ebeef5` |
-| `--brand-200` | `#d0d9ec` |
-| `--brand-300` | `#a1b5e3` |
-| `--brand-400` | `#6289df` |
-| `--brand-500` | `#2563EB` |
-| `--brand-600` | `#174dc4` |
-| `--brand-700` | `#0f3c9f` |
-| `--brand-800` | `#0d2d72` |
-| `--brand-900` | `#0d204a` |
-| `--brand-950` | `#0a1429` |
-
-### Semánticos — Brand
-
-Los tokens semánticos brand se usan **únicamente** en elementos de acción o acento: tabs activos, tarjetas seleccionadas, botón primario, bordes de foco interactivo. **No usar en contenedores genéricos, fondos de página ni texto de lectura.**
-
-| Token | Valor | Uso |
-|-------|-------|-----|
-| `--bg-brand` | `#2563EB` | Fondo brand — botón primario, elementos de acción |
-| `--bg-brand-light` | `#f5f7f9` | Fondo brand claro — tarjetas seleccionadas, backgrounds de estados |
-| `--bg-brand-hover` | `#ebeef5` | Hover de elementos brand |
-| `--border-brand` | `#d0d9ec` | Borde brand default — tabs activos, tarjetas seleccionadas |
-| `--border-brand-hover` | `#a1b5e3` | Borde brand en hover |
-| `--border-brand-active` | `#6289df` | Borde brand en estado active/focus |
-| `--border-brand-strong` | `#2563EB` | Borde brand con énfasis máximo |
-| `--text-brand` | `#2563EB` | Texto brand — links activos, labels de acción |
-| `--text-brand-subtle` | `#6289df` | Texto brand tenue |
-
-### CSS — Variables brand
-
-```css
-:root {
-  --brand-50: #f5f7f9;
-  --brand-100: #ebeef5;
-  --brand-200: #d0d9ec;
-  --brand-300: #a1b5e3;
-  --brand-400: #6289df;
-  --brand-500: #2563EB;
-  --brand-600: #174dc4;
-  --brand-700: #0f3c9f;
-  --brand-800: #0d2d72;
-  --brand-900: #0d204a;
-  --brand-950: #0a1429;
-  --bg-brand: #2563EB;
-  --bg-brand-light: #f5f7f9;
-  --bg-brand-hover: #ebeef5;
-  --bg-brand-subtle: #ebeef5;
-  --border-brand: #d0d9ec;
-  --border-brand-hover: #a1b5e3;
-  --border-brand-active: #6289df;
-  --border-brand-strong: #2563EB;
-  --text-brand: #2563EB;
-  --text-brand-subtle: #6289df;
-  --button-primary: #2563EB;
-  --button-primary-hover: #174dc4;
-  --button-primary-pressed: #0f3c9f;
-  --button-primary-disabled-bg: #F1F5F9;
-  --button-primary-disabled-text: #CBD5E1;
-}
-```
--------|-------|
-| `--brand-50` | `#f5f7f9` |
-| `--brand-100` | `#ebeef5` |
-| `--brand-200` | `#d0d9ec` |
-| `--brand-300` | `#a1b5e3` |
-| `--brand-400` | `#6289df` |
-| `--brand-500` | `#2563EB` |
-| `--brand-600` | `#174dc4` |
-| `--brand-700` | `#0f3c9f` |
-| `--brand-800` | `#0d2d72` |
-| `--brand-900` | `#0d204a` |
-| `--brand-950` | `#0a1429` |
-
-### Semánticos — Brand
-
-Los tokens semánticos brand se usan **únicamente** en elementos de acción o acento: tabs activos, tarjetas seleccionadas, botón primario, bordes de foco interactivo. **No usar en contenedores genéricos, fondos de página ni texto de lectura.**
-
-| Token | Valor | Uso |
-|-------|-------|-----|
-| `--bg-brand` | `#2563EB` | Fondo brand — botón primario, elementos de acción |
-| `--bg-brand-light` | `#f5f7f9` | Fondo brand claro — tarjetas seleccionadas, backgrounds de estados |
-| `--bg-brand-hover` | `#ebeef5` | Hover de elementos brand |
-| `--border-brand` | `#d0d9ec` | Borde brand default — tabs activos, tarjetas seleccionadas |
-| `--border-brand-hover` | `#a1b5e3` | Borde brand en hover |
-| `--border-brand-active` | `#6289df` | Borde brand en estado active/focus |
-| `--border-brand-strong` | `#2563EB` | Borde brand con énfasis máximo |
-| `--text-brand` | `#2563EB` | Texto brand — links activos, labels de acción |
-| `--text-brand-subtle` | `#6289df` | Texto brand tenue |
-
-### CSS — Variables brand
-
-```css
-:root {
-  --brand-50: #f5f7f9;
-  --brand-100: #ebeef5;
-  --brand-200: #d0d9ec;
-  --brand-300: #a1b5e3;
-  --brand-400: #6289df;
-  --brand-500: #2563EB;
-  --brand-600: #174dc4;
-  --brand-700: #0f3c9f;
-  --brand-800: #0d2d72;
-  --brand-900: #0d204a;
-  --brand-950: #0a1429;
-  --bg-brand: #2563EB;
-  --bg-brand-light: #f5f7f9;
-  --bg-brand-hover: #ebeef5;
-  --bg-brand-subtle: #ebeef5;
-  --border-brand: #d0d9ec;
-  --border-brand-hover: #a1b5e3;
-  --border-brand-active: #6289df;
-  --border-brand-strong: #2563EB;
-  --text-brand: #2563EB;
-  --text-brand-subtle: #6289df;
-  --button-primary: #2563EB;
-  --button-primary-hover: #174dc4;
-  --button-primary-pressed: #0f3c9f;
-  --button-primary-disabled-bg: #F1F5F9;
-  --button-primary-disabled-text: #CBD5E1;
-}
-```
--------|-------|
-| `--brand-50` | `#f5f7f9` |
-| `--brand-100` | `#ebeef5` |
-| `--brand-200` | `#d0d9ec` |
-| `--brand-300` | `#a1b5e3` |
-| `--brand-400` | `#6289df` |
-| `--brand-500` | `#2563EB` |
-| `--brand-600` | `#174dc4` |
-| `--brand-700` | `#0f3c9f` |
-| `--brand-800` | `#0d2d72` |
-| `--brand-900` | `#0d204a` |
-| `--brand-950` | `#0a1429` |
-
-### Semánticos — Brand
-
-Los tokens semánticos brand se usan **únicamente** en elementos de acción o acento: tabs activos, tarjetas seleccionadas, botón primario, bordes de foco interactivo. **No usar en contenedores genéricos, fondos de página ni texto de lectura.**
-
-| Token | Valor | Uso |
-|-------|-------|-----|
-| `--bg-brand` | `#2563EB` | Fondo brand — botón primario, elementos de acción |
-| `--bg-brand-light` | `#f5f7f9` | Fondo brand claro — tarjetas seleccionadas, backgrounds de estados |
-| `--bg-brand-hover` | `#ebeef5` | Hover de elementos brand |
-| `--border-brand` | `#d0d9ec` | Borde brand default — tabs activos, tarjetas seleccionadas |
-| `--border-brand-hover` | `#a1b5e3` | Borde brand en hover |
-| `--border-brand-active` | `#6289df` | Borde brand en estado active/focus |
-| `--border-brand-strong` | `#2563EB` | Borde brand con énfasis máximo |
-| `--text-brand` | `#2563EB` | Texto brand — links activos, labels de acción |
-| `--text-brand-subtle` | `#6289df` | Texto brand tenue |
-
-### CSS — Variables brand
-
-```css
-:root {
-  --brand-50: #f5f7f9;
-  --brand-100: #ebeef5;
-  --brand-200: #d0d9ec;
-  --brand-300: #a1b5e3;
-  --brand-400: #6289df;
-  --brand-500: #2563EB;
-  --brand-600: #174dc4;
-  --brand-700: #0f3c9f;
-  --brand-800: #0d2d72;
-  --brand-900: #0d204a;
-  --brand-950: #0a1429;
-  --bg-brand: #2563EB;
-  --bg-brand-light: #f5f7f9;
-  --bg-brand-hover: #ebeef5;
-  --bg-brand-subtle: #ebeef5;
-  --border-brand: #d0d9ec;
-  --border-brand-hover: #a1b5e3;
-  --border-brand-active: #6289df;
-  --border-brand-strong: #2563EB;
-  --text-brand: #2563EB;
-  --text-brand-subtle: #6289df;
-  --button-primary: #2563EB;
-  --button-primary-hover: #174dc4;
-  --button-primary-pressed: #0f3c9f;
-  --button-primary-disabled-bg: #F1F5F9;
-  --button-primary-disabled-text: #CBD5E1;
-}
-```
--------|-------|
-| `--brand-50` | `#f7f8f6` |
-| `--brand-100` | `#f0f3ed` |
-| `--brand-200` | `#dde6d6` |
-| `--brand-300` | `#c1d5ae` |
-| `--brand-400` | `#9fc67b` |
-| `--brand-500` | `#82bb4e` |
-| `--brand-600` | `#669C35` |
-| `--brand-700` | `#55812c` |
-| `--brand-800` | `#3e5e22` |
-| `--brand-900` | `#2a3e19` |
-| `--brand-950` | `#192310` |
-
-### Semánticos — Brand
-
-Los tokens semánticos brand se usan **únicamente** en elementos de acción o acento: tabs activos, tarjetas seleccionadas, botón primario, bordes de foco interactivo. **No usar en contenedores genéricos, fondos de página ni texto de lectura.**
-
-| Token | Valor | Uso |
-|-------|-------|-----|
-| `--bg-brand` | `#55812c` | Fondo brand — botón primario, elementos de acción |
-| `--bg-brand-light` | `#f7f8f6` | Fondo brand claro — tarjetas seleccionadas, backgrounds de estados |
-| `--bg-brand-hover` | `#f0f3ed` | Hover de elementos brand |
-| `--border-brand` | `#dde6d6` | Borde brand default — tabs activos, tarjetas seleccionadas |
-| `--border-brand-hover` | `#c1d5ae` | Borde brand en hover |
-| `--border-brand-active` | `#9fc67b` | Borde brand en estado active/focus |
-| `--border-brand-strong` | `#55812c` | Borde brand con énfasis máximo |
-| `--text-brand` | `#55812c` | Texto brand — links activos, labels de acción |
-| `--text-brand-subtle` | `#9fc67b` | Texto brand tenue |
-
-### CSS — Variables brand
-
-```css
-:root {
-  --brand-50: #f7f8f6;
-  --brand-100: #f0f3ed;
-  --brand-200: #dde6d6;
-  --brand-300: #c1d5ae;
-  --brand-400: #9fc67b;
-  --brand-500: #82bb4e;
-  --brand-600: #669C35;
-  --brand-700: #55812c;
-  --brand-800: #3e5e22;
-  --brand-900: #2a3e19;
-  --brand-950: #192310;
-  --bg-brand: #55812c;
-  --bg-brand-light: #f7f8f6;
-  --bg-brand-hover: #f0f3ed;
-  --bg-brand-subtle: #f0f3ed;
-  --border-brand: #dde6d6;
-  --border-brand-hover: #c1d5ae;
-  --border-brand-active: #9fc67b;
-  --border-brand-strong: #55812c;
-  --text-brand: #55812c;
-  --text-brand-subtle: #9fc67b;
-}
-```
 
 ---
 
@@ -755,6 +333,73 @@ No usar `--radius-full` en componentes con padding mayor a `--spacing-md`, ya qu
 
 ---
 
+## Iconografía
+
+Set único de iconos: **Iconoir** (iconoir.com). Estilo outline sobre grid nativo de 24×24. No se mezcla con ningún otro set de iconos.
+
+### Fuente y carga
+
+- CDN (webfont): `https://cdn.jsdelivr.net/npm/iconoir-font@7.11.3/dist/styles.css`
+- Uso: `<i class="iconoir-search"></i>` — la clase es siempre `iconoir-` + el nombre del icono. Los nombres están en iconoir.com.
+
+### Estilo
+
+- Solo variante **outline**. Nunca iconos rellenos ni multicolor.
+- El trazo viene definido por el set: no se modifica ni se escala de forma independiente.
+- No mezclar con otros sets (Material, FontAwesome, Feather, etc.).
+- No usar emojis como iconos.
+
+### Escala de tamaños
+
+| Token | Valor | Uso |
+|-------|-------|-----|
+| `--icon-xs` | `12px` | Junto a texto extra-small y badges |
+| `--icon-sm` | `16px` | Junto a texto body, en inputs y botones sm |
+| `--icon-md` | `20px` | Botones y UI por defecto |
+| `--icon-lg` | `24px` | Navegación, títulos, alertas (tamaño nativo) |
+| `--icon-xl` | `32px` | Estados vacíos y elementos destacados |
+
+### Color
+
+El icono hereda el color del texto (`currentColor`). Usar siempre tokens semánticos, nunca hex directo.
+
+| Contexto | Token |
+|----------|-------|
+| Icono por defecto | `--text-default` |
+| Icono secundario o tenue | `--text-subtle` |
+| Sobre fondo brand o de color | `--text-onColor` |
+| Estados | `--text-exito`, `--text-error`, `--text-alerta`, `--text-info` |
+
+### Alineación y espaciado
+
+- Icono + texto: contenedor `display: inline-flex; align-items: center;`.
+- Separación icono↔texto: el mismo gap del componente — `--spacing-xxs` (4px) en sm, `--spacing-xs` (8px) en md y lg.
+- Icono dentro de un botón: usar el gap del botón, sin márgenes manuales.
+
+### Usos incorrectos
+
+| Incorrecto | Correcto |
+|------------|----------|
+| Iconos rellenos o de otros sets | Outline de Iconoir |
+| `color: #EF4444` | `color: var(--text-error)` |
+| Ancho y alto distintos (icono deformado) | Clase `--icon-*` (siempre cuadrado) |
+| Emoji como icono | Icono de Iconoir (`iconoir-check-circle`) |
+| Icono sin texto y sin `aria-label` | Añadir un `aria-label` descriptivo |
+
+### CSS — Variables de iconografía
+
+```css
+:root {
+  --icon-xs: 12px;
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --icon-lg: 24px;
+  --icon-xl: 32px;
+}
+```
+
+---
+
 ## Componentes
 
 ### Botones
@@ -866,5 +511,8 @@ Sin label. Ícono de lupa a la izquierda. En estado default: sin borde visible (
   --error-50: #FEF2F2; --error-500: #EF4444; --error-600: #DC2626;
   --alerta-50: #FEF9E8; --alerta-500: #EAB308; --alerta-600: #CA9A04;
   --info-50: #EFF5FF; --info-500: #3B82F6;
+  /* Iconografía */
+  --icon-xs: 12px; --icon-sm: 16px; --icon-md: 20px;
+  --icon-lg: 24px; --icon-xl: 32px;
 }
 ```

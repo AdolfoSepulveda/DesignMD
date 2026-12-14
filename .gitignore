@@ -5,3 +5,6 @@
 node_modules/
 .DS_Store
 .trae-html-share-packages/
+
+# Datos generados en runtime (ranking "más usados")
+icon-usage.json
