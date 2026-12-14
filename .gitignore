@@ -3,3 +3,5 @@
 
 # Node.js (if we ever add node_modules
 node_modules/
+.DS_Store
+.trae-html-share-packages/
