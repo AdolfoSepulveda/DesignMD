@@ -1852,20 +1852,15 @@ Cuando uses este archivo como contexto, incluye al inicio del prompt:
       applyBtn.textContent = 'Guardando...';
 
       try {
-        // Send request to server to save files
-        const response = await fetch('/api/apply-brand', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            palette: currentPalette,
-            tokens: currentTokens
-          })
-        });
-
-        if (!response.ok) throw new Error('Error al guardar');
-        await response.json();
+        let savedOnServer = false;
+        try {
+          const response = await fetch('/api/apply-brand', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ palette: currentPalette, tokens: currentTokens })
+          });
+          if (response.ok) { await response.json(); savedOnServer = true; }
+        } catch (_) { /* No local server (e.g. static hosting): apply in the browser only */ }
 
         // Apply to live page CSS (already done, but just to make sure)
         const root = document.documentElement;
@@ -1877,7 +1872,8 @@ Cuando uses este archivo como contexto, incluye al inicio del prompt:
 
         // Update display blocks (CSS vars and DESIGN.md shown in page)
         updateCssVarsDisplay();
-        updateDesignMdDisplay();
+        if (savedOnServer) updateDesignMdDisplay();
+        else updateMdContent(currentTokens, currentPalette);
         
         // Update Brand color swatch in Color Palette
         const brandColor = currentTokens['--bg-brand'];
@@ -1890,7 +1886,7 @@ Cuando uses este archivo como contexto, incluye al inicio del prompt:
         document.getElementById('design-md-section').style.display = 'block';
         document.documentElement.style.setProperty('--border-brand-active', brandColor);
 
-        applyBtn.textContent = '✓ Guardado';
+        applyBtn.textContent = savedOnServer ? '✓ Guardado' : '✓ Aplicado';
         setTimeout(() => {
           applyBtn.textContent = 'Aplicar';
           applyBtn.disabled = false;
