@@ -661,9 +661,12 @@
       <h2 class="section-title">CSS Custom Properties</h2>
       <p class="section-subdesc">Declarar en <code>:root</code> del archivo CSS base del proyecto. En los componentes, siempre referenciar las variables, nunca los valores directos.</p>
       <div class="code-block">
-        <button class="copy-btn" onclick="copyBlock(this)">Copiar</button>
+        <div class="code-block-actions">
+          <button class="copy-btn" onclick="copyBlock(this)">Copiar</button>
+          <button class="copy-btn" onclick="downloadCss()">Descargar CSS</button>
+        </div>
         <pre id="css-vars">```css
-      :root {
+:root {
   /* Primitivos — Grises */
   --gris-50:  #F8FAFC;
   --gris-100: #F1F5F9;
@@ -2105,6 +2108,21 @@ ${cssVars}
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'DESIGN.md';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function downloadCss() {
+      const pre = document.getElementById('css-vars');
+      if (!pre) return;
+      let content = pre.innerText;
+      // Quitar las vallas markdown (```css ... ```) para descargar CSS puro
+      content = content.replace(/^\s*```[^\n]*\n/, '').replace(/\n```\s*$/, '');
+      content = content.trim() + '\n';
+      const blob = new Blob([content], { type: 'text/css' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'design-system.css';
       a.click();
       URL.revokeObjectURL(a.href);
     }

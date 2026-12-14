@@ -1083,6 +1083,21 @@ code {
 .copy-btn:hover { background: rgba(255,255,255,0.06); color: white; transform: translateY(-1px); }
 .copy-btn.copied { background: var(--exito-600); color: white; transform: none; }
 
+/* Acciones dentro de bloques de código (copiar + descargar) */
+.code-block-actions {
+  position: absolute;
+  top: var(--spacing-sm);
+  right: var(--spacing-sm);
+  display: flex;
+  gap: var(--spacing-xs);
+  z-index: 1;
+}
+.code-block-actions .copy-btn {
+  position: static;
+  top: auto;
+  right: auto;
+}
+
 /* Line number gutter */
 .pre-wrap { position: relative; display: block; }
 .pre-wrap .line-gutter {
