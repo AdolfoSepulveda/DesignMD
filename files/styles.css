@@ -1140,7 +1140,7 @@ code {
 }
 .icon-cell i { color: var(--text-default); transition: color 0.15s; }
 .icon-cell-name { font-size: 11px; color: var(--text-subtle); text-align: center; word-break: break-word; }
-.icon-cell:hover { border-color: var(--border-brand-hover); background: var(--bg-surface); }
+.icon-cell:hover { border-color: var(--border-brand-hover); background: var(--bg-brand-light); }
 .icon-cell:focus-visible { outline: none; border-color: var(--border-brand-active); box-shadow: var(--shadow-sm); }
 .icon-cell.copied { border-color: var(--border-brand-strong); background: var(--bg-brand-subtle); }
 .icon-cell.copied i { color: var(--brand-500); }

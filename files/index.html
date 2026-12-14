@@ -859,7 +859,7 @@
       <div class="quick-ref">
         <div class="quick-ref-title">Quick Color Reference</div>
         <div class="quick-ref-grid">
-          <div class="quick-ref-item"><span class="qr-dot" style="background:#020617"></span><span class="qr-key">Brand / Primario</span><span class="qr-val">#020617</span></div>
+          <div class="quick-ref-item"><span class="qr-dot" id="qr-brand-dot" style="background:#020617"></span><span class="qr-key">Brand / Primario</span><span class="qr-val" id="qr-brand-val">#020617</span></div>
           <div class="quick-ref-item"><span class="qr-dot" style="background:#334155"></span><span class="qr-key">Texto principal</span><span class="qr-val">#334155</span></div>
           <div class="quick-ref-item"><span class="qr-dot" style="background:#64748B"></span><span class="qr-key">Texto secundario</span><span class="qr-val">#64748B</span></div>
           <div class="quick-ref-item"><span class="qr-dot" style="background:#E2E8F0; border:1px solid #ccc"></span><span class="qr-key">Borde default</span><span class="qr-val">#E2E8F0</span></div>
@@ -2070,6 +2070,13 @@ Cuando uses este archivo como contexto, incluye al inicio del prompt:
         if (brandBlock) brandBlock.style.background = brandColor;
         if (brandHex) brandHex.textContent = brandColor;
         
+        // Update "Brand / Primario" in the Agent Prompt Guide quick reference
+        const qrDot = document.getElementById('qr-brand-dot');
+        const qrVal = document.getElementById('qr-brand-val');
+        const qrColor = currentTokens['--button-primary'] || brandColor;
+        if (qrDot) qrDot.style.background = qrColor;
+        if (qrVal) qrVal.textContent = qrColor;
+        
         // Show DESIGN.md section and update input border color
         document.getElementById('design-md-section').style.display = 'block';
         document.documentElement.style.setProperty('--border-brand-active', brandColor);
@@ -2277,6 +2284,12 @@ ${cssVars}
         '--button-primary-disabled-bg', '--button-primary-disabled-text'
       ];
       originalVars.forEach(varName => root.style.removeProperty(varName));
+      
+      // Restaurar "Brand / Primario" del quick reference
+      const qrDot = document.getElementById('qr-brand-dot');
+      const qrVal = document.getElementById('qr-brand-val');
+      if (qrDot) qrDot.style.background = '#020617';
+      if (qrVal) qrVal.textContent = '#020617';
       
       currentPalette = null;
       currentTokens  = null;
