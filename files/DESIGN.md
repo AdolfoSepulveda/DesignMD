@@ -230,6 +230,36 @@ Los tokens semánticos brand se usan **únicamente** en elementos de acción o a
 - Capitalización: **Sentence case** por defecto. Title Case solo en títulos de 3 palabras o menos.
 - Truncamiento en tablas: máximo 2 líneas. En tarjetas: máximo 3 líneas.
 
+### CSS — Variables tipográficas
+
+Los tamaños, pesos y alturas de línea de la escala se exponen como tokens. Usar siempre el token, nunca el valor literal.
+
+```css
+:root {
+  --font-family: 'Figtree', system-ui, sans-serif;
+  --font-size-xs:  12px;
+  --font-size-sm:  14px;
+  --font-size-md:  16px;
+  --font-size-lg:  20px;
+  --font-size-xl:  24px;
+  --font-size-2xl: 28px;
+  --font-size-3xl: 32px;
+  --font-size-4xl: 40px;
+  --font-size-5xl: 48px;
+  --line-height-xs:  16px;
+  --line-height-sm:  18px;
+  --line-height-md:  20px;
+  --line-height-lg:  24px;
+  --line-height-xl:  28px;
+  --line-height-2xl: 32px;
+  --line-height-3xl: 40px;
+  --line-height-4xl: 48px;
+  --line-height-5xl: 57px;
+  --font-weight-regular:  400;
+  --font-weight-semibold: 600;
+}
+```
+
 ---
 
 ## Tokens — Espaciado
@@ -471,6 +501,79 @@ Sin label. Ícono de lupa a la izquierda. En estado default: sin borde visible (
 
 ---
 
+### Alertas
+
+Componente de notificación con 5 variantes. Todas comparten la misma estructura y estilo base (fondo `--bg-body` y borde `--border-default`); solo cambia el color del icono. No usan fondos de color.
+
+#### Anatomía
+
+- **Contenedor:** `display: flex`, padding `--spacing-md` (16px), gap `--spacing-sm` (12px), borde `1px solid --border-default`, radius `--radius-lg` (16px), fondo `--bg-body`, sombra `--shadow-md`. Ancho `380px` (`max-width: 100%`).
+- **Caja de icono:** borde `1px solid --border-default`, fondo `--bg-body`, padding `--spacing-xs` (8px), radius `--radius-sm` (8px). Icono `--icon-md` (20px).
+- **Título:** small-strong (14px/600), `--text-default`.
+- **Descripción:** small (14px/400), `--text-subtle`. Separación título-descripción: `--spacing-none` (0px).
+- **Botón de cierre (X):** `position: absolute`, a `--spacing-sm` (12px) del borde superior y del derecho. Icono `iconoir-xmark` en `--icon-sm` (16px). Reservar espacio a la derecha del texto.
+
+#### Variantes
+
+| Variante | Icono | Color del icono |
+|----------|-------|-----------------|
+| Notificación | `iconoir-bell-notification` | `--text-default` |
+| Éxito | `iconoir-check-circle` | `--text-exito` |
+| Error | `iconoir-xmark-circle` | `--text-error` |
+| Advertencia | `iconoir-warning-triangle` | `--text-alerta` |
+| Información | `iconoir-info-circle` | `--text-info` |
+
+#### Comportamiento
+
+- **Estática (descartable):** se coloca en la página y se oculta al pulsar la X.
+- **Toast:** aparece flotando arriba a la derecha y se auto-descarta a los 5s (el temporizador se pausa al pasar el cursor por encima). Animación de entrada/salida: fade + desplazamiento de 8px.
+
+#### CSS
+
+```css
+.alert {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 380px;
+  max-width: 100%;
+  padding: var(--spacing-md);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--bg-body);
+  box-shadow: var(--shadow-md);
+}
+.alert-icon-box {
+  flex-shrink: 0;
+  padding: var(--spacing-xs);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--bg-body);
+}
+.alert-title { font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); line-height: var(--line-height-sm); color: var(--text-default); }
+.alert-desc  { font-size: var(--font-size-sm); font-weight: var(--font-weight-regular); line-height: var(--line-height-sm); color: var(--text-subtle); }
+.alert--success .alert-icon-box { color: var(--text-exito); }
+.alert--error   .alert-icon-box { color: var(--text-error); }
+.alert--warning .alert-icon-box { color: var(--text-alerta); }
+.alert--info    .alert-icon-box { color: var(--text-info); }
+```
+
+#### HTML
+
+```html
+<div class="alert alert--success" role="status">
+  <span class="alert-icon-box"><i class="iconoir-check-circle icon-md" aria-hidden="true"></i></span>
+  <div class="alert-content">
+    <p class="alert-title">Acción completada</p>
+    <p class="alert-desc">Los cambios se han guardado correctamente.</p>
+  </div>
+  <button class="alert-close" aria-label="Cerrar"><i class="iconoir-xmark icon-sm" aria-hidden="true"></i></button>
+</div>
+```
+
+---
+
 ## Reglas generales de composición
 
 ### Color
@@ -516,5 +619,14 @@ Sin label. Ícono de lupa a la izquierda. En estado default: sin borde visible (
   /* Iconografía */
   --icon-xs: 12px; --icon-sm: 16px; --icon-md: 20px;
   --icon-lg: 24px; --icon-xl: 32px;
+  /* Tipografía */
+  --font-family: 'Figtree', system-ui, sans-serif;
+  --font-size-xs: 12px; --font-size-sm: 14px; --font-size-md: 16px;
+  --font-size-lg: 20px; --font-size-xl: 24px; --font-size-2xl: 28px;
+  --font-size-3xl: 32px; --font-size-4xl: 40px; --font-size-5xl: 48px;
+  --line-height-xs: 16px; --line-height-sm: 18px; --line-height-md: 20px;
+  --line-height-lg: 24px; --line-height-xl: 28px; --line-height-2xl: 32px;
+  --line-height-3xl: 40px; --line-height-4xl: 48px; --line-height-5xl: 57px;
+  --font-weight-regular: 400; --font-weight-semibold: 600;
 }
 ```

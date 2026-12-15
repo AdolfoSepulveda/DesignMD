@@ -102,7 +102,7 @@ function updateDesignMdWithBrand(existingMd, tokens, palette) {
   const brandSection = buildBrandMdSection(tokens, palette);
   // Reemplaza la sección "## Tokens — Color de marca (Brand)"
   const brandStartMarker = "## Tokens — Color de marca (Brand)";
-  const brandEndMarker = "---"; // Busca el siguiente separador --- después de la sección brand
+  const brandEndMarker = "\n---\n"; // Separador de sección (línea completa); evita los --- de las tablas markdown
   const startIndex = existingMd.indexOf(brandStartMarker);
   if (startIndex === -1) {
     return syncBgBrandRow(existingMd + "\n" + brandSection, tokens, palette);
