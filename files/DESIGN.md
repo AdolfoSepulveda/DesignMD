@@ -36,9 +36,9 @@ El sistema usa dos capas de color: **primitivos** (la paleta base) y **semántic
 
 | Token | Valor | Primitivo | Uso |
 |-------|-------|-----------|-----|
-| `--text-default` | `#334155` | gris-700 | Texto principal del contenido |
-| `--text-subtle` | `#64748B` | gris-500 | Labels, descripciones, metadatos, placeholders |
-| `--text-strong` | `#020617` | gris-950 | Títulos, énfasis máximo |
+| `--text-default` | `#334155` | gris-700 | Color de texto por defecto: títulos, labels, botones y textos breves |
+| `--text-subtle` | `#64748B` | gris-500 | Párrafos y descripciones (texto de lectura larga) |
+| `--text-strong` | `#020617` | gris-950 | Solo en headings y displays (énfasis máximo) |
 | `--text-disabled` | `#CBD5E1` | gris-300 | Texto en estados deshabilitados |
 | `--text-onColor` | `#FFFFFF` | blanco | Texto sobre fondos oscuros o de color |
 | `--text-info` | `#3B82F6` | info-500 | Texto de estado informativo |
@@ -455,6 +455,7 @@ El icono hereda el color del texto (`currentColor`). Usar siempre tokens semánt
 | lg | 16px | `--spacing-md` (16px) | `--spacing-lg` (20px) | `--spacing-xs` (8px) |
 
 Border-radius: 8px en todos los tamaños y variantes.
+Peso del texto: 400 (regular) en todos los tamaños y variantes.
 
 #### Estados
 
@@ -476,7 +477,7 @@ Border-radius: 8px en todos los tamaños y variantes.
 
 #### Anatomía
 
-- **Label:** small-strong (14px/600), `--text-default`. Obligatorio: incluir asterisco (*).
+- **Label:** small (14px/400), `--text-default`. Obligatorio: incluir asterisco (*).
 - **Placeholder:** small (14px/400), `--text-subtle`.
 - **Texto ingresado:** small (14px/400), `--text-default`.
 - **Texto de ayuda:** extra-small (12px/400), `--text-subtle`. Bajo el campo.
@@ -501,7 +502,7 @@ Variante de input para códigos de verificación: una fila de recuadros (uno por
 
 #### Anatomía
 
-- **Recuadro:** 48×42px, fondo `--bg-body`, borde `1px solid --border-default`, radius `--radius-sm` (8px).
+- **Recuadro:** ancho fluido (se adapta al contenedor), altura 42px, fondo `--bg-body`, borde `1px solid --border-default`, radius `--radius-sm` (8px).
 - **Texto:** centrado, `--font-size-lg` (20px), `--text-default` cuando está relleno.
 - **Placeholder:** `_` centrado, `--text-subtle`.
 - **Separación entre recuadros:** `--spacing-sm` (12px).
@@ -522,7 +523,9 @@ Variante de input para códigos de verificación: una fila de recuadros (uno por
 ```css
 .otp-group { display: flex; gap: var(--spacing-sm); }
 .otp-input {
-  width: 48px;
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
   height: 42px;
   text-align: center;
   font-family: var(--font-family);
@@ -566,7 +569,7 @@ Campo de selección con panel desplegable. Label superior (con asterisco si es o
 
 #### Anatomía
 
-- **Label:** small-strong (14px/600), `--text-default`. Obligatorio: asterisco (*) en `--text-error`.
+- **Label:** small (14px/400), `--text-default`. Obligatorio: asterisco (*) en `--text-error`.
 - **Recuadro:** `--bg-body`, borde `1px solid --border-default`, radius `--radius-sm` (8px), padding `--spacing-sm` (12px) `--spacing-md` (16px), gap `--spacing-sm` (12px).
 - **Ícono guía (opcional):** a la izquierda, `--icon-md` (20px), `--text-subtle`.
 - **Texto:** md (16px/400). Placeholder `Seleccione` en `--text-subtle`; valor elegido en `--text-default`.
@@ -583,7 +586,7 @@ Campo de selección con panel desplegable. Label superior (con asterisco si es o
 | Recuadro | Default | `--border-default` | `--bg-body` | `--text-subtle` (placeholder) |
 | Recuadro | Hover | `--border-default` | `--bg-body` | — |
 | Recuadro | Abierto / foco | `--border-brand-strong` | `--bg-body` | — |
-| Opción | Default | — | transparente | `--text-subtle` |
+| Opción | Default | — | transparente | `--text-default` |
 | Opción | Hover | — | `--bg-hover` | `--text-default` |
 | Opción | Pressed | — | `--bg-presionado` | `--text-default` |
 
@@ -655,7 +658,7 @@ Campo de selección con panel desplegable. Label superior (con asterisco si es o
   padding: var(--spacing-sm) var(--spacing-xs);
   border-radius: var(--radius-sm);
   font-size: var(--font-size-md);
-  color: var(--text-subtle);
+  color: var(--text-default);
   cursor: pointer;
 }
 .select-option:hover  { background: var(--bg-hover); color: var(--text-default); }
@@ -724,6 +727,18 @@ Componente de notificación con 5 variantes. Todas comparten la misma estructura
 - **Estática (descartable):** se coloca en la página y se oculta al pulsar la X.
 - **Toast:** aparece flotando arriba a la derecha y se auto-descarta a los 5s (el temporizador se pausa al pasar el cursor por encima). Animación de entrada/salida: fade + desplazamiento de 8px.
 
+#### Uso obligatorio de notificaciones (Toast)
+
+Todo mensaje de feedback del sistema debe mostrarse con este componente en modo **Toast**. No crear avisos propios ni usar `alert()`/`confirm()` del navegador.
+
+Aplica a **todos** los avisos, incluidos:
+
+- Confirmaciones o fallos de acciones (guardado, envío, eliminación).
+- Avisos, advertencias e información general.
+- Validaciones de formulario, incluso las de campo obligatorio tipo «rellene este campo» / «este campo es obligatorio».
+
+Elegir la variante según la semántica (Éxito, Error, Advertencia, Información o Notificación) y **redactar el título y la descripción según el contexto**: la IA debe completar los textos con el mensaje real de cada caso (breve, claro y en el idioma del producto), no dejar los textos de ejemplo.
+
 #### CSS
 
 ```css
@@ -775,6 +790,9 @@ Componente de notificación con 5 variantes. Todas comparten la misma estructura
 ### Color
 - Nunca hardcodear valores. Usar siempre el token semántico.
 - Los tokens de estado deben usarse en conjunto: `--bg-error` + `--border-error` + `--text-error`.
+- **Color de texto:** por defecto todo texto usa `--text-default` (títulos, labels, botones, valores y, en general, textos cortos).
+- `--text-subtle` se reserva para párrafos y descripciones (texto de lectura larga).
+- `--text-strong` se usa **solo en headings y displays**. Ningún otro elemento lo usa.
 
 ### Tipografía
 - Solo los tamaños de la escala. Solo Figtree. Solo pesos 400 o 600.
