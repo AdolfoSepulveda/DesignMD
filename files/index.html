@@ -1588,7 +1588,6 @@ Variante de input para códigos de verificación: una fila de recuadros (uno por
 ```css
 .otp-group { display: flex; gap: var(--spacing-sm); }
 .otp-input {
-  flex: 1 1 0;
   width: 100%;
   min-width: 0;
   height: 42px;
@@ -1772,7 +1771,7 @@ Componente de notificación con 5 variantes. Todas comparten la misma estructura
 #### Anatomía
 
 - **Contenedor:** `display: flex`, padding `--spacing-md` (16px), gap `--spacing-sm` (12px), borde `1px solid --border-default`, radius `--radius-lg` (16px), fondo `--bg-body`, sombra `--shadow-md`. Ancho `380px` (`max-width: 100%`).
-- **Caja de icono:** borde `1px solid --border-default`, fondo `--bg-body`, padding `--spacing-xs` (8px), radius `--radius-sm` (8px). Icono `--icon-md` (20px).
+- **Caja de icono:** borde `1px solid --border-default`, fondo `--bg-body`, sombra `--shadow-sm`, padding `--spacing-xs` (8px), radius `--radius-sm` (8px). Icono `--icon-md` (20px).
 - **Título:** small-strong (14px/600), `--text-default`.
 - **Descripción:** small (14px/400), `--text-subtle`. Separación título-descripción: `--spacing-none` (0px).
 - **Botón de cierre (X):** `position: absolute`, a `--spacing-sm` (12px) del borde superior y del derecho. Icono `iconoir-xmark` en `--icon-sm` (16px). Reservar espacio a la derecha del texto.
@@ -1826,6 +1825,7 @@ Elegir la variante según la semántica (Éxito, Error, Advertencia, Informació
   border: 1px solid var(--border-default);
   border-radius: var(--radius-sm);
   background: var(--bg-body);
+  box-shadow: var(--shadow-sm);
 }
 .alert-title { font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); line-height: var(--line-height-sm); color: var(--text-default); }
 .alert-desc  { font-size: var(--font-size-sm); font-weight: var(--font-weight-regular); line-height: var(--line-height-sm); color: var(--text-subtle); }

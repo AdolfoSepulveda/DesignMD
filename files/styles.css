@@ -776,7 +776,6 @@ code {
 .otp-demo { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--spacing-xl); }
 .otp-demo-item { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-xs); width: 48px; }
 .otp-input {
-  flex: 1 1 0;
   width: 100%;
   min-width: 0;
   height: 42px;
@@ -1002,6 +1001,7 @@ code {
   border: 1px solid var(--border-default);
   border-radius: var(--radius-sm);
   background: var(--bg-body);
+  box-shadow: var(--shadow-sm);
   color: var(--text-default);
 }
 .alert-content {
