@@ -215,11 +215,11 @@ Los tokens semánticos brand se usan **únicamente** en elementos de acción o a
 | heading-3 | 24px | 600 | 28px | Subtítulo de sección |
 | heading-4 | 20px | 600 | 24px | Título de tarjeta o panel |
 | body | 16px | 400 | 20px | Texto principal del contenido |
-| body-strong | 16px | 600 | 20px | Texto principal con énfasis |
+| body-strong | 16px | 600 | 20px | Texto destacado |
 | small | 14px | 400 | 18px | Labels, descripciones, textos secundarios |
-| small-strong | 14px | 600 | 18px | Labels con énfasis, títulos de alertas y toasts |
+| small-strong | 14px | 600 | 18px | Títulos de alertas y toasts |
 | extra-small | 12px | 400 | 16px | Metadatos, badges, texto de ayuda |
-| extra-small-strong | 12px | 600 | 16px | Etiquetas de estado con énfasis |
+| extra-small-strong | 12px | 600 | 16px | Etiquetas destacadas |
 
 ### Reglas de uso tipográfico
 
