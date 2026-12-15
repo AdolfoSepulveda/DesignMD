@@ -495,6 +495,202 @@ Border-radius: 8px en todos los tamaños y variantes.
 
 ---
 
+### Inputs de código de verificación (OTP)
+
+Variante de input para códigos de verificación: una fila de recuadros (uno por dígito) con el texto centrado.
+
+#### Anatomía
+
+- **Recuadro:** 48×42px, fondo `--bg-body`, borde `1px solid --border-default`, radius `--radius-sm` (8px).
+- **Texto:** centrado, `--font-size-lg` (20px), `--text-default` cuando está relleno.
+- **Placeholder:** `_` centrado, `--text-subtle`.
+- **Separación entre recuadros:** `--spacing-sm` (12px).
+
+#### Estados
+
+| Estado | Fondo | Borde | Sombra |
+|--------|-------|-------|--------|
+| Default | `--bg-body` | `--border-default` | ninguna |
+| Hover | `--bg-body` | `--border-default` (sin cambio) | `--shadow-sm` |
+| Active | `--bg-body` | `--border-brand-strong` (brand-500) | ninguna |
+| Relleno | `--bg-body` | `--border-default` | ninguna |
+| Error | `--bg-body` | `--border-error` (#DC2626) | ninguna |
+| Deshabilitado | `--bg-deshabilitado` | `--border-deshabilitado` | ninguna |
+
+#### CSS
+
+```css
+.otp-group { display: flex; gap: var(--spacing-sm); }
+.otp-input {
+  width: 48px;
+  height: 42px;
+  text-align: center;
+  font-family: var(--font-family);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-regular);
+  color: var(--text-default);
+  background: var(--bg-body);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+.otp-input::placeholder { color: var(--text-subtle); }
+.otp-input:hover { box-shadow: var(--shadow-sm); }
+.otp-input:focus { border-color: var(--border-brand-strong); }
+.otp-input-error { border-color: var(--border-error); }
+.otp-input-disabled {
+  background: var(--bg-deshabilitado);
+  border-color: var(--border-deshabilitado);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+```
+
+#### HTML
+
+```html
+<div class="otp-group">
+  <input class="otp-input" type="text" inputmode="numeric" maxlength="1" placeholder="_" aria-label="Dígito 1" />
+  <input class="otp-input" type="text" inputmode="numeric" maxlength="1" placeholder="_" aria-label="Dígito 2" />
+  <input class="otp-input" type="text" inputmode="numeric" maxlength="1" placeholder="_" aria-label="Dígito 3" />
+  <input class="otp-input" type="text" inputmode="numeric" maxlength="1" placeholder="_" aria-label="Dígito 4" />
+</div>
+```
+
+---
+
+### Selector (Select)
+
+Campo de selección con panel desplegable. Label superior (con asterisco si es obligatorio), recuadro con ícono guía opcional, texto y chevron. El panel admite un buscador opcional y barra de desplazamiento cuando hay muchas opciones.
+
+#### Anatomía
+
+- **Label:** small-strong (14px/600), `--text-default`. Obligatorio: asterisco (*) en `--text-error`.
+- **Recuadro:** `--bg-body`, borde `1px solid --border-default`, radius `--radius-sm` (8px), padding `--spacing-sm` (12px) `--spacing-md` (16px), gap `--spacing-sm` (12px).
+- **Ícono guía (opcional):** a la izquierda, `--icon-md` (20px), `--text-subtle`.
+- **Texto:** md (16px/400). Placeholder `Seleccione` en `--text-subtle`; valor elegido en `--text-default`.
+- **Chevron:** a la derecha, `iconoir-nav-arrow-down`, `--icon-md` (20px), `--text-subtle`.
+- **Panel:** `--bg-body`, borde `1px solid --border-default`, radius `--radius-sm` (8px), sombra `--shadow-lg`, padding `--spacing-sm` (12px). Separación con el recuadro: `--spacing-sm` (12px).
+- **Buscador (opcional):** fondo `--bg-surface`, radius `--radius-sm` (8px), padding `--spacing-xs` (8px) `--spacing-sm` (12px), ícono `iconoir-search` `--icon-md`. Placeholder `Buscar...` en `--text-subtle`.
+- **Opción:** padding `--spacing-sm` (12px) `--spacing-xs` (8px), radius `--radius-sm` (8px), texto md (16px/400). Ícono de opción opcional (`--icon-md`, `--text-subtle`).
+- **Scroll:** si las opciones superan la altura máxima, aparece una barra fina (8px) con el pulgar en `--gris-300`.
+
+#### Estados
+
+| Elemento | Estado | Borde | Fondo | Texto |
+|----------|--------|-------|-------|-------|
+| Recuadro | Default | `--border-default` | `--bg-body` | `--text-subtle` (placeholder) |
+| Recuadro | Hover | `--border-default` | `--bg-body` | — |
+| Recuadro | Abierto / foco | `--border-brand-strong` | `--bg-body` | — |
+| Opción | Default | — | transparente | `--text-subtle` |
+| Opción | Hover | — | `--bg-hover` | `--text-default` |
+| Opción | Pressed | — | `--bg-presionado` | `--text-default` |
+
+#### CSS
+
+```css
+.label-req { color: var(--text-error); }
+.select-field { display: flex; flex-direction: column; gap: var(--spacing-xxs); }
+.select-trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-regular);
+  color: var(--text-default);
+  background: var(--bg-body);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  outline: none;
+  cursor: pointer;
+  text-align: left;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+.select-trigger:hover { box-shadow: var(--shadow-sm); }
+.select-trigger.is-open,
+.select-trigger:focus-visible { border-color: var(--border-brand-strong); }
+.select-trigger-icon,
+.select-trigger-chevron { display: inline-flex; color: var(--text-subtle); }
+.select-trigger-value { flex: 1; }
+.select-trigger-value.is-placeholder { color: var(--text-subtle); }
+.select-panel {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  background: var(--bg-body);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+}
+.select-search {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--bg-surface);
+  border-radius: var(--radius-sm);
+  color: var(--text-subtle);
+}
+.select-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  color: var(--text-default);
+}
+.select-search input::placeholder { color: var(--text-subtle); }
+.select-options { margin-top: var(--spacing-xs); max-height: 168px; overflow-y: auto; }
+.select-option {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-xs);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-md);
+  color: var(--text-subtle);
+  cursor: pointer;
+}
+.select-option:hover  { background: var(--bg-hover); color: var(--text-default); }
+.select-option:active { background: var(--bg-presionado); color: var(--text-default); }
+.select-option-icon { display: inline-flex; color: var(--text-subtle); }
+.select-options::-webkit-scrollbar { width: 8px; }
+.select-options::-webkit-scrollbar-thumb { background: var(--gris-300); border-radius: var(--radius-full); }
+```
+
+#### HTML
+
+```html
+<div class="select-field">
+  <label class="input-label">Etiqueta <span class="label-req">*</span></label>
+  <button type="button" class="select-trigger is-open" aria-haspopup="listbox" aria-expanded="true">
+    <span class="select-trigger-icon"><i class="iconoir-view-grid icon-md" aria-hidden="true"></i></span>
+    <span class="select-trigger-value is-placeholder">Seleccione</span>
+    <span class="select-trigger-chevron"><i class="iconoir-nav-arrow-down icon-md" aria-hidden="true"></i></span>
+  </button>
+  <div class="select-panel" role="listbox">
+    <div class="select-search">
+      <i class="iconoir-search icon-md" aria-hidden="true"></i>
+      <input type="text" placeholder="Buscar..." aria-label="Buscar opción" />
+    </div>
+    <div class="select-options">
+      <div class="select-option" role="option">Opción 1</div>
+      <div class="select-option" role="option">Opción 2</div>
+      <div class="select-option" role="option">Opción 3</div>
+    </div>
+  </div>
+</div>
+```
+
+---
+
 ### Buscador
 
 Sin label. Ícono de lupa a la izquierda. En estado default: sin borde visible (única excepción). No tiene estado disabled.

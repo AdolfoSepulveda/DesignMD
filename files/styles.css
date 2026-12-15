@@ -771,6 +771,116 @@ code {
 }
 .error-hint { color: var(--text-error); }
 
+/* Inputs de código de verificación (OTP) */
+.otp-group { display: flex; gap: var(--spacing-sm); }
+.otp-demo { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--spacing-xl); }
+.otp-demo-item { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-xs); }
+.otp-input {
+  width: 48px;
+  height: 42px;
+  text-align: center;
+  font-family: var(--font-family);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-regular);
+  color: var(--text-default);
+  background: var(--bg-body);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+.otp-input::placeholder { color: var(--text-subtle); }
+.otp-input:hover { box-shadow: var(--shadow-sm); }
+.otp-input:focus { border-color: var(--border-brand-strong); }
+.otp-input-hover  { box-shadow: var(--shadow-sm); }
+.otp-input-active { border-color: var(--border-brand-strong); }
+.otp-input-error  { border-color: var(--border-error); }
+.otp-input-disabled {
+  background: var(--bg-deshabilitado);
+  border-color: var(--border-deshabilitado);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+/* Selector (Select) */
+.select-demo { display: flex; flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: var(--spacing-xl); }
+.select-field { flex: 1 1 280px; min-width: 0; max-width: 320px; display: flex; flex-direction: column; gap: var(--spacing-xxs); }
+.label-req { color: var(--text-error); }
+.select-trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-regular);
+  color: var(--text-default);
+  background: var(--bg-body);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  outline: none;
+  cursor: pointer;
+  text-align: left;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+.select-trigger:hover { box-shadow: var(--shadow-sm); }
+.select-trigger.is-open,
+.select-trigger:focus-visible { border-color: var(--border-brand-strong); }
+.select-trigger-icon,
+.select-trigger-chevron { display: inline-flex; color: var(--text-subtle); }
+.select-trigger-value { flex: 1; }
+.select-trigger-value.is-placeholder { color: var(--text-subtle); }
+.select-panel {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  background: var(--bg-body);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+}
+.select-search {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--bg-surface);
+  border-radius: var(--radius-sm);
+  color: var(--text-subtle);
+}
+.select-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-regular);
+  color: var(--text-default);
+}
+.select-search input::placeholder { color: var(--text-subtle); }
+.select-options { margin-top: var(--spacing-xs); max-height: 168px; overflow-y: auto; }
+.select-option {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-xs);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-md);
+  color: var(--text-subtle);
+  cursor: pointer;
+}
+.select-option:hover  { background: var(--bg-hover); color: var(--text-default); }
+.select-option:active { background: var(--bg-presionado); color: var(--text-default); }
+.select-option-icon { display: inline-flex; color: var(--text-subtle); }
+.select-options::-webkit-scrollbar { width: 8px; }
+.select-options::-webkit-scrollbar-track { background: transparent; }
+.select-options::-webkit-scrollbar-thumb { background: var(--gris-300); border-radius: var(--radius-full); }
+.select-options::-webkit-scrollbar-thumb:hover { background: var(--gris-400); }
+
 /* Brand input row layout */
 .brand-input-row {
   display: flex;
