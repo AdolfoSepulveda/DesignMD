@@ -1338,8 +1338,8 @@ code {
   color: rgba(230,240,250,0.5);
   font-family: var(--font-family);
   font-size: var(--font-size-xs);
-  line-height: 1.7;
-  height: 1.7em;
+  line-height: calc(var(--font-size-sm) * 1.7);
+  height: calc(var(--font-size-sm) * 1.7);
   display: block;
   text-align: right;
   padding-right: 8px;
