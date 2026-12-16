@@ -796,6 +796,7 @@ Elegir la variante según la semántica (Éxito, Error, Advertencia, Informació
 - `--text-strong` se usa **solo en headings y displays**. Ningún otro elemento lo usa.
 
 ### Tipografía
+- **Prioridad de estilos:** sigue los estilos aplicados en Figma para cada componente. Usa `--text-default` para títulos y textos principales, salvo que Figma indique explícitamente `--text-strong`.
 - Solo los tamaños de la escala. Solo Figtree. Solo pesos 400 o 600.
 - Todo texto alineado a la izquierda, excepto números en tablas.
 
