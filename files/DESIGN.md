@@ -215,9 +215,9 @@ Los tokens semánticos brand se usan **únicamente** en elementos de acción o a
 | heading-3 | 24px | 600 | 28px | Subtítulo de sección |
 | heading-4 | 20px | 600 | 24px | Título de tarjeta o panel |
 | body | 16px | 400 | 20px | Texto principal del contenido |
-| body-strong | 16px | 600 | 20px | Títulos de toasts y texto destacado |
+| body-strong | 16px | 600 | 20px | Títulos de alertas y toasts; texto destacado |
 | small | 14px | 400 | 18px | Labels, descripciones, textos secundarios |
-| small-strong | 14px | 600 | 18px | Títulos de alertas estáticas |
+| small-strong | 14px | 600 | 18px | Énfasis secundario |
 | extra-small | 12px | 400 | 16px | Metadatos, badges, texto de ayuda |
 | extra-small-strong | 12px | 600 | 16px | Etiquetas destacadas |
 
@@ -723,8 +723,7 @@ Elegir la variante según la semántica (Éxito, Error, Advertencia, Informació
   background: var(--bg-body);
   box-shadow: var(--shadow-sm);
 }
-.alert-title { font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); line-height: var(--line-height-sm); color: var(--text-default); }
-.toast .alert-title { font-size: var(--font-size-md); font-weight: var(--font-weight-semibold); line-height: var(--line-height-md); color: var(--text-default); }
+.alert-title { font-size: var(--font-size-md); font-weight: var(--font-weight-semibold); line-height: var(--line-height-md); color: var(--text-default); }
 .alert-desc  { font-size: var(--font-size-sm); font-weight: var(--font-weight-regular); line-height: var(--line-height-sm); color: var(--text-subtle); }
 .alert--success .alert-icon-box { color: var(--text-exito); }
 .alert--error   .alert-icon-box { color: var(--text-error); }

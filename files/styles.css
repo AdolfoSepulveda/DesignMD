@@ -1010,14 +1010,10 @@ code {
   padding-right: var(--spacing-md);
 }
 .alert-title {
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--line-height-sm);
-  color: var(--text-default);
-}
-.toast .alert-title {
   font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-md);
+  color: var(--text-default);
 }
 .alert-desc {
   font-size: var(--font-size-sm);
