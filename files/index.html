@@ -20,7 +20,6 @@
       <div class="header-tabs">
         <button class="htab active">Vista general</button>
         <button class="htab">DESIGN.md</button>
-        <button class="htab">CSS Variables</button>
       </div>
     </div>
   </header>
@@ -850,147 +849,6 @@
         <div class="icon-cell" data-icon="iconoir-heart" role="button" tabindex="0" title="Copiar iconoir-heart" onclick="copyIcon(this)" onkeydown="iconCellKey(event, this)"><i class="iconoir-heart icon-lg" aria-hidden="true"></i><span class="icon-cell-name">heart</span></div>
       </div>
       <div class="icon-grid" id="icon-grid-results" style="display:none"></div>
-    </section>
-
-    <!-- ===================== CSS VARIABLES ===================== -->
-    <section class="ds-section">
-      <h2 class="section-title">CSS Custom Properties</h2>
-      <p class="section-subdesc">Declarar en <code>:root</code> del archivo CSS base del proyecto. En los componentes, siempre referenciar las variables, nunca los valores directos.</p>
-      <div class="code-block">
-        <div class="code-block-actions">
-          <button class="copy-btn" onclick="copyBlock(this)">Copiar</button>
-          <button class="copy-btn" onclick="downloadCss()">Descargar CSS</button>
-        </div>
-        <pre id="css-vars">```css
-:root {
-  /* Primitivos — Grises */
-  --gris-50:  #F8FAFC;
-  --gris-100: #F1F5F9;
-  --gris-200: #E2E8F0;
-  --gris-300: #CBD5E1;
-  --gris-400: #94A3B8;
-  --gris-500: #64748B;
-  --gris-600: #475569;
-  --gris-700: #334155;
-  --gris-800: #1E293B;
-  --gris-900: #0F172A;
-  --gris-950: #020617;
-
-  /* Primitivos — Estados */
-  --exito-50:   #F0FDF5;
-  --exito-500:  #22C55E;
-  --exito-600:  #16A34A;
-  --error-50:   #FEF2F2;
-  --error-500:  #EF4444;
-  --error-600:  #DC2626;
-  --alerta-50:  #FEF9E8;
-  --alerta-500: #EAB308;
-  --alerta-600: #CA9A04;
-  --info-50:    #EFF5FF;
-  --info-500:   #3B82F6;
-
-  /* Semánticos — Background */
-  --bg-body:           #FFFFFF;
-  --bg-surface:        var(--gris-50);
-  --bg-hover:          var(--gris-100);
-  --bg-presionado:     var(--gris-200);
-  --bg-deshabilitado:  var(--gris-100);
-  --bg-accion:         var(--gris-600);
-  --bg-brand:          var(--gris-950);
-  --bg-exito:          var(--exito-50);
-  --bg-error:          var(--error-50);
-  --bg-alerta:         var(--alerta-50);
-  --bg-info:           var(--info-50);
-  --bg-modal:          rgba(2, 6, 23, 0.70);
-
-  /* Semánticos — Texto */
-  --text-default:   var(--gris-700);
-  --text-subtle:    var(--gris-500);
-  --text-strong:    var(--gris-950);
-  --text-disabled:  var(--gris-300);
-  --text-onColor:   #FFFFFF;
-  --text-info:      var(--info-500);
-  --text-exito:     var(--exito-600);
-  --text-error:     var(--error-600);
-  --text-alerta:    var(--alerta-600);
-
-  /* Semánticos — Bordes */
-  --border-default:        var(--gris-200);
-  --border-strong:         var(--gris-600);
-  --border-active:         var(--gris-700);
-  --border-focus:          var(--gris-400);
-  --border-deshabilitado:  var(--gris-100);
-  --border-info:           var(--info-500);
-  --border-exito:          var(--exito-500);
-  --border-error:          var(--error-600);
-  --border-alerta:         var(--alerta-500);
-
-  /* Semánticos — Botones */
-  --button-error: var(--error-600);
-  --button-excel: #166533;
-
-  /* Espaciado */
-  --spacing-none: 0px;
-  --spacing-xxs:  4px;
-  --spacing-xs:   8px;
-  --spacing-sm:   12px;
-  --spacing-md:   16px;
-  --spacing-lg:   20px;
-  --spacing-xl:   24px;
-  --spacing-2xl:  32px;
-  --spacing-3xl:  40px;
-  --spacing-4xl:  48px;
-  --spacing-5xl:  64px;
-
-  /* Tipografía */
-  --font-family:          'Figtree', system-ui, sans-serif;
-  --font-size-xs:         12px;
-  --font-size-sm:         14px;
-  --font-size-md:         16px;
-  --font-size-lg:         20px;
-  --font-size-xl:         24px;
-  --font-size-2xl:        28px;
-  --font-size-3xl:        32px;
-  --font-size-4xl:        40px;
-  --font-size-5xl:        48px;
-  --line-height-xs:       16px;
-  --line-height-sm:       18px;
-  --line-height-md:       20px;
-  --line-height-lg:       24px;
-  --line-height-xl:       28px;
-  --line-height-2xl:      32px;
-  --line-height-3xl:      40px;
-  --line-height-4xl:      48px;
-  --line-height-5xl:      57px;
-  --font-weight-regular:  400;
-  --font-weight-semibold: 600;
-
-  /* Border Radius */
-  --radius-none: 0px;
-  --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
-  --radius-full: 999px;
-
-  /* Sombras */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08),
-               0 2px 4px -1px rgba(0, 0, 0, 0.04);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08),
-               0 4px 6px -2px rgba(0, 0, 0, 0.04);
-
-  /* Iconografía */
-  --icon-xs: 12px;
-  --icon-sm: 16px;
-  --icon-md: 20px;
-  --icon-lg: 24px;
-  --icon-xl: 32px;
-}
-```
-</pre>
-      </div>
     </section>
 
     <!-- ===================== AGENT PROMPT GUIDE ===================== -->
@@ -2570,8 +2428,7 @@ Cuando uses este archivo como contexto, incluye al inicio del prompt:
           root.style.setProperty(key, currentPalette[step]);
         });
 
-        // Update display blocks (CSS vars and DESIGN.md shown in page)
-        updateCssVarsDisplay();
+        // Update the DESIGN.md shown in page
         if (savedOnServer) updateDesignMdDisplay();
         else updateMdContent(currentTokens, currentPalette);
         
@@ -2602,38 +2459,6 @@ Cuando uses este archivo como contexto, incluye al inicio del prompt:
         alert('Error al guardar: ' + e.message);
         applyBtn.textContent = 'Aplicar';
         applyBtn.disabled = false;
-      }
-    }
-
-    function updateCssVarsDisplay() {
-      const pre = document.getElementById('css-vars');
-      if (pre) {
-        let txt = pre.innerText;
-        txt = txt.replace(/\n\s*--brand-\d+:.*;?/g, '');
-        const sem = ['--bg-brand','--bg-brand-light','--bg-brand-hover','--bg-brand-subtle','--border-brand-light','--border-brand','--border-brand-hover','--border-brand-active','--border-brand-strong','--text-brand','--text-brand-subtle'];
-        sem.forEach(k => { const re = new RegExp('\\n\\s*' + k.replace(/[-/\\^$*+?.()|[\]{}]/g,'\\$&') + ':.*;?', 'g'); txt = txt.replace(re, ''); });
-
-        const insertAt = txt.lastIndexOf('}');
-        if (insertAt !== -1) {
-          const steps = [50,100,200,300,400,500,600,700,800,900,950];
-          const primitives = steps.map(s => `  --brand-${s}: ${currentPalette[s]};`).join('\n');
-          const semantics = [
-            `  --bg-brand: ${currentTokens['--bg-brand']};`,
-            `  --bg-brand-light: ${currentTokens['--bg-brand-light']};`,
-            `  --bg-brand-hover: ${currentTokens['--bg-brand-hover']};`,
-            `  --bg-brand-subtle: ${currentTokens['--bg-brand-subtle']};`,
-            `  --border-brand-light: ${currentTokens['--border-brand-light']};`,
-            `  --border-brand: ${currentTokens['--border-brand']};`,
-            `  --border-brand-hover: ${currentTokens['--border-brand-hover']};`,
-            `  --border-brand-active: ${currentTokens['--border-brand-active']};`,
-            `  --border-brand-strong: ${currentTokens['--border-brand-strong']};`,
-            `  --text-brand: ${currentTokens['--text-brand']};`,
-            `  --text-brand-subtle: ${currentTokens['--text-brand-subtle']};`
-          ].join('\n');
-          const block = '\n' + primitives + '\n' + semantics + '\n';
-          txt = txt.slice(0, insertAt) + block + txt.slice(insertAt);
-          pre.innerText = txt;
-        }
       }
     }
 
@@ -2818,21 +2643,6 @@ ${cssVars}
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'DESIGN.md';
-      a.click();
-      URL.revokeObjectURL(a.href);
-    }
-
-    function downloadCss() {
-      const pre = document.getElementById('css-vars');
-      if (!pre) return;
-      let content = pre.innerText;
-      // Quitar las vallas markdown (```css ... ```) para descargar CSS puro
-      content = content.replace(/^\s*```[^\n]*\n/, '').replace(/\n```\s*$/, '');
-      content = content.trim() + '\n';
-      const blob = new Blob([content], { type: 'text/css' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'design-system.css';
       a.click();
       URL.revokeObjectURL(a.href);
     }
