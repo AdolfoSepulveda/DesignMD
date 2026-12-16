@@ -35,5 +35,5 @@ Opciones:
 
 Notas:
 - El script no depende de paquetes externos.
-- El archivo generado contiene la sección de tokens brand y un bloque `CSS Custom Properties` con las variables `--brand-*` y los tokens semánticos.
+- El archivo generado contiene la sección de tokens brand, incluida su tabla semántica y las variables brand.
 - Si quieres que el script reemplace el `DESIGN.md` original, pásale la ruta `--out ./files/DESIGN.md`.

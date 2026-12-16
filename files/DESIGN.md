@@ -821,32 +821,3 @@ Elegir la variante según la semántica (Éxito, Error, Advertencia, Informació
 | `border-radius: 4px` o `16px` | Solo 8px |
 | `text-align: center` en párrafos | Siempre a la izquierda |
 | `font-weight: 500` o `700` | Solo 400 o 600 |
-
----
-
-## CSS Custom Properties
-
-```css
-:root {
-  --gris-50: #F8FAFC; --gris-100: #F1F5F9; --gris-200: #E2E8F0;
-  --gris-300: #CBD5E1; --gris-400: #94A3B8; --gris-500: #64748B;
-  --gris-600: #475569; --gris-700: #334155; --gris-800: #1E293B;
-  --gris-900: #0F172A; --gris-950: #020617;
-  --exito-50: #F0FDF5; --exito-500: #22C55E; --exito-600: #16A34A;
-  --error-50: #FEF2F2; --error-500: #EF4444; --error-600: #DC2626;
-  --alerta-50: #FEF9E8; --alerta-500: #EAB308; --alerta-600: #CA9A04;
-  --info-50: #EFF5FF; --info-500: #3B82F6;
-  /* Iconografía */
-  --icon-xs: 12px; --icon-sm: 16px; --icon-md: 20px;
-  --icon-lg: 24px; --icon-xl: 32px;
-  /* Tipografía */
-  --font-family: 'Figtree', system-ui, sans-serif;
-  --font-size-xs: 12px; --font-size-sm: 14px; --font-size-md: 16px;
-  --font-size-lg: 20px; --font-size-xl: 24px; --font-size-2xl: 28px;
-  --font-size-3xl: 32px; --font-size-4xl: 40px; --font-size-5xl: 48px;
-  --line-height-xs: 16px; --line-height-sm: 18px; --line-height-md: 20px;
-  --line-height-lg: 24px; --line-height-xl: 28px; --line-height-2xl: 32px;
-  --line-height-3xl: 40px; --line-height-4xl: 48px; --line-height-5xl: 57px;
-  --font-weight-regular: 400; --font-weight-semibold: 600;
-}
-```
