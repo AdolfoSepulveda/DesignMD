@@ -439,13 +439,13 @@ El icono hereda el color del texto (`currentColor`). Usar siempre tokens semánt
 
 #### Variantes
 
-| Variante | Fondo | Texto | Borde | Uso |
-|----------|-------|-------|-------|-----|
-| Primario | `--bg-brand` (#020617) | `--text-onColor` (#fff) | ninguno | Acción principal. Máximo 1 por vista. |
-| Secundario | `--bg-body` (#fff) | `--text-default` (#334155) | `1px solid --border-default` | Acciones de apoyo o cancelación. |
-| Link | transparente | `--text-default` | ninguno | Acciones terciarias, navegación contextual. |
-| Error / Destructivo | `--button-error` (#DC2626) | `--text-onColor` (#fff) | ninguno | Acciones irreversibles: eliminar, deshabilitar. |
-| Excel | `--button-excel` (#166533) | `--text-onColor` (#fff) | ninguno | Exclusivo para exportar a Excel. |
+| Variante | Fondo | Texto | Icono | Borde | Uso |
+|----------|-------|-------|-------|-------|-----|
+| Primario | `--bg-brand` (#020617) | `--text-onColor` (#fff) | `--text-onColor` | ninguno | Acción principal. Máximo 1 por vista. |
+| Secundario | `--bg-body` (#fff) | `--text-default` (#334155) | `--text-default` (`currentColor`) | `1px solid --border-default` | Acciones de apoyo o cancelación. |
+| Link | transparente | `--text-default` | `--text-default` (`currentColor`) | ninguno | Acciones terciarias, navegación contextual. |
+| Error / Destructivo | `--button-error` (#DC2626) | `--text-onColor` (#fff) | `--text-onColor` | ninguno | Acciones irreversibles: eliminar, deshabilitar. |
+| Excel | `--button-excel` (#166533) | `--text-onColor` (#fff) | `--text-onColor` | ninguno | Exclusivo para exportar a Excel. |
 
 #### Tamaños
 
@@ -756,6 +756,10 @@ Elegir la variante según la semántica (Éxito, Error, Advertencia, Informació
   box-shadow: var(--shadow-md);
 }
 .alert-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
   flex-shrink: 0;
   padding: var(--spacing-xs);
   border: 1px solid var(--border-default);
