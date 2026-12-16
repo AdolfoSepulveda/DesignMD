@@ -1015,6 +1015,10 @@ code {
   line-height: var(--line-height-sm);
   color: var(--text-default);
 }
+.toast .alert-title {
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-md);
+}
 .alert-desc {
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-regular);
