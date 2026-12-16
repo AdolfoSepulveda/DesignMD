@@ -341,37 +341,37 @@
               <tr>
                 <td class="mono">--radius-none</td>
                 <td>0px</td>
-                <td>Tablas, separadores, elementos que fusionan con el borde</td>
+                <td>Esquinas rectas</td>
                 <td><div class="radius-preview" style="border-radius:0px"></div></td>
               </tr>
               <tr>
                 <td class="mono">--radius-xs</td>
                 <td>4px</td>
-                <td>Tags, badges, tooltips, popovers</td>
+                <td>Bordes prácticamente sin radio</td>
                 <td><div class="radius-preview" style="border-radius:4px"></div></td>
               </tr>
               <tr>
                 <td class="mono">--radius-sm</td>
                 <td>8px</td>
-                <td>Botones, inputs, selects, chips</td>
+                <td>Elementos pequeños</td>
                 <td><div class="radius-preview" style="border-radius:8px"></div></td>
               </tr>
               <tr>
                 <td class="mono">--radius-md</td>
                 <td>12px</td>
-                <td>Tarjetas, panels, componentes principales</td>
+                <td>Elementos de tamaño intermedio</td>
                 <td><div class="radius-preview" style="border-radius:12px"></div></td>
               </tr>
               <tr>
                 <td class="mono">--radius-lg</td>
                 <td>16px</td>
-                <td>Modales, drawers, cards destacadas</td>
+                <td>Elementos grandes</td>
                 <td><div class="radius-preview" style="border-radius:16px"></div></td>
               </tr>
               <tr>
                 <td class="mono">--radius-xl</td>
                 <td>24px</td>
-                <td>Hero cards, banners, secciones destacadas</td>
+                <td>Elementos grandes que admiten un radio más amplio</td>
                 <td><div class="radius-preview" style="border-radius:24px"></div></td>
               </tr>
               <tr>
@@ -383,9 +383,9 @@
             </tbody>
           </table>
           <p class="spec-note">
-            El sistema define una escala progresiva de radios de esquina. Cada token corresponde a un contexto de uso específico y no debe intercambiarse arbitrariamente.
+            No existe un radio base ni una asignación fija por tipo de componente. Elige según el tamaño, la proporción y la referencia de Figma: como guía, 4px para un borde casi recto, 8px para elementos pequeños, 12px para elementos intermedios y 16–24px para elementos grandes.
             <br><br>
-            <strong>Regla de anidamiento:</strong> Cuando un elemento con border-radius contiene otro, el valor del hijo debe ser menor que el del padre.
+            En elementos anidados, ajusta los radios para que la composición se vea equilibrada; el radio interior suele ser menor que el exterior. No hay una fórmula fija basada en el padding.
           </p>
 
           <div class="subsection-label" style="margin-top:2rem">Elevation</div>
@@ -427,14 +427,14 @@
           <div class="guideline-header do-header">✓ Do</div>
           <ul class="guideline-list">
             <li>Usar siempre tokens semánticos (<code>--text-default</code>, <code>--bg-surface</code>) en los componentes. Los primitivos solo existen para construir los semánticos.</li>
-            <li>Usar la escala de border-radius según el contexto: <code>--radius-sm</code> para botones, <code>--radius-md</code> para tarjetas, <code>--radius-lg</code> para modales.</li>
+            <li>Elegir el border-radius según tamaño, proporción y referencia de Figma; como guía, 8px para elementos pequeños, 12px para intermedios y 16–24px para grandes.</li>
             <li>Usar <code>--spacing-none</code> (0px) entre un título y su descripción inmediata para crear agrupación visual compacta.</li>
             <li>Usar los tres tokens de estado en conjunto: <code>--bg-error</code> + <code>--border-error</code> + <code>--text-error</code> siempre juntos.</li>
             <li>Mantener todo el texto alineado a la izquierda. Solo los montos y números en tablas van a la derecha.</li>
             <li>Limitar a un botón Primario por vista. Si hay dos acciones importantes, una es Secundaria.</li>
             <li>Usar <code>--spacing-md</code> (16px) como separación estándar entre campos de formulario.</li>
             <li>Usar el botón Excel <em>exclusivamente</em> para exportar a Excel. Ninguna otra acción de descarga.</li>
-            <li>Respetar la regla de anidamiento: el border-radius de un elemento hijo debe ser menor que el del padre.</li>
+            <li>Mantener una relación visual equilibrada entre los radios de elementos anidados.</li>
           </ul>
         </div>
         <div class="guideline-col dont-col">
@@ -448,7 +448,7 @@
             <li>No usar <code>text-align: center</code> en párrafos o cuerpos de texto.</li>
             <li>No usar el botón Error para acciones de cancelación. Cancelar siempre es Secundario.</li>
             <li>No usar font-family distinto a Figtree. Sin excepciones.</li>
-            <li>No anidar elementos con border-radius mayor o igual que el del contenedor padre.</li>
+            <li>Equilibrar visualmente los radios de elementos anidados; el interior suele ser menor que el exterior, sin ser una regla fija.</li>
           </ul>
         </div>
       </div>
@@ -873,7 +873,7 @@
       <div class="prompts-list">
         <div class="prompt-item">
           <div class="prompt-label">1. Formulario de login</div>
-          <div class="prompt-body">Fondo <code>--bg-body</code>. Tarjeta centrada con fondo <code>--bg-surface</code>, padding <code>--spacing-xl</code> (24px), border-radius 8px, sombra <code>--shadow-md</code>. Título en heading-2 (28px/600), descripción en small (14px/400) color <code>--text-subtle</code>, separación <code>--spacing-none</code>. Dos inputs de texto con label en small (14px/400) y placeholder en <code>--text-subtle</code>, separados por <code>--spacing-md</code> (16px). Botón primario lg al final. Link de "Olvidé mi contraseña" en small, color <code>--text-subtle</code>.</div>
+          <div class="prompt-body">Fondo <code>--bg-body</code>. Tarjeta centrada con fondo <code>--bg-surface</code>, padding <code>--spacing-xl</code> (24px), border-radius <code>--radius-md</code> (12px), sombra <code>--shadow-md</code>. Título en heading-2 (28px/600), descripción en small (14px/400) color <code>--text-subtle</code>, separación <code>--spacing-none</code>. Dos inputs de texto con label en small (14px/400) y placeholder en <code>--text-subtle</code>, separados por <code>--spacing-md</code> (16px). Botón primario lg al final. Link de "Olvidé mi contraseña" en small, color <code>--text-subtle</code>.</div>
         </div>
         <div class="prompt-item">
           <div class="prompt-label">2. Tabla de datos</div>
@@ -881,7 +881,7 @@
         </div>
         <div class="prompt-item">
           <div class="prompt-label">3. Tarjeta con acción</div>
-          <div class="prompt-body">Fondo <code>--bg-surface</code>, borde <code>1px solid --border-default</code>, border-radius 8px, padding <code>--spacing-xl</code> (24px). Título en heading-4 (20px/600), color <code>--text-strong</code>. Descripción en small (14px/400), color <code>--text-subtle</code>. Separación título-descripción: <code>--spacing-none</code>. Separación entre secciones internas: <code>--spacing-md</code>. Botón primario md en la parte inferior.</div>
+          <div class="prompt-body">Fondo <code>--bg-surface</code>, borde <code>1px solid --border-default</code>, border-radius <code>--radius-md</code> (12px), padding <code>--spacing-xl</code> (24px). Título en heading-4 (20px/600), color <code>--text-strong</code>. Descripción en small (14px/400), color <code>--text-subtle</code>. Separación título-descripción: <code>--spacing-none</code>. Separación entre secciones internas: <code>--spacing-md</code>. Botón primario md en la parte inferior.</div>
         </div>
         <div class="prompt-item">
           <div class="prompt-label">4. Estado de error en formulario</div>
@@ -889,7 +889,7 @@
         </div>
         <div class="prompt-item">
           <div class="prompt-label">5. Modal de confirmación destructiva</div>
-          <div class="prompt-body">Overlay con <code>--bg-modal</code> (rgba(2,6,23,0.70)). Contenido en blanco (<code>--bg-body</code>), padding <code>--spacing-xl</code>, border-radius 8px, sombra <code>--shadow-lg</code>. Título en heading-3 (24px/600). Descripción en body (16px/400), color <code>--text-subtle</code>. Dos botones: Cancelar (Secundario md) y Eliminar (Error md). El botón de Error va a la derecha.</div>
+          <div class="prompt-body">Overlay con <code>--bg-modal</code> (rgba(2,6,23,0.70)). Contenido en blanco (<code>--bg-body</code>), padding <code>--spacing-xl</code>, border-radius <code>--radius-lg</code> (16px), sombra <code>--shadow-lg</code>. Título en heading-3 (24px/600). Descripción en body (16px/400), color <code>--text-subtle</code>. Dos botones: Cancelar (Secundario md) y Eliminar (Error md). El botón de Error va a la derecha.</div>
         </div>
       </div>
     </section>
@@ -1175,52 +1175,23 @@ Usar siempre un token. Nunca valores arbitrarios como `10px`, `15px`, `22px`.
 
 ## Tokens — Border Radius
 
-El sistema define una escala progresiva de radios de esquina vinculada a tokens de diseño. Cada token corresponde a un contexto de uso específico y no debe intercambiarse arbitrariamente. Nunca usar valores numéricos directamente — siempre referenciar el token correspondiente.
-
 ### Escala
+
+No existe un radio base ni una asignación fija por tipo de componente. Elige según el tamaño, la proporción y la referencia de Figma. Como guía visual: 4px para un borde casi recto, 8px para elementos pequeños, 12px para elementos intermedios y 16–24px para elementos grandes.
 
 | Token | Valor | Uso |
 |-------|-------|-----|
-| `--radius-none` | `0px` | Tablas, separadores, líneas divisorias, imágenes a sangre, elementos que deben fusionarse con el borde del contenedor padre |
-| `--radius-xs` | `4px` | Tags, badges de estado, chips de filtro, tooltips, popovers |
-| `--radius-sm` | `8px` | Botones primarios, secundarios y de texto (regla sin excepción), chips de selección, etiquetas de acción, inputs y selects |
-| `--radius-md` | `12px` | Tarjetas (cards), modales, paneles, cards de contenido, componentes principales de la interfaz |
-| `--radius-lg` | `16px` | Cards destacadas, drawers laterales (esquinas superiores), ventanas emergentes, componentes que requieren mayor suavidad |
-| `--radius-xl` | `24px` | Hero cards, banners, secciones de bienvenida, elementos de marketing destacados |
-| `--radius-full` | `999px` | Pills, avatares, badges circulares, toggles, icon buttons, elementos visualmente circulares o semicirculares |
+| `--radius-none` | `0px` | Esquinas rectas |
+| `--radius-xs` | `4px` | Bordes prácticamente sin radio |
+| `--radius-sm` | `8px` | Elementos pequeños |
+| `--radius-md` | `12px` | Elementos de tamaño intermedio |
+| `--radius-lg` | `16px` | Elementos grandes |
+| `--radius-xl` | `24px` | Elementos grandes que admiten un radio más amplio |
+| `--radius-full` | `999px` | Pills, avatares, toggles y elementos deliberadamente circulares |
 
-### Border radius por componente
+### Composición
 
-- **Botones:** siempre `--radius-sm` (8px) sin excepción. Los icon buttons son la única excepción: usar `--radius-full` (999px).
-- **Inputs y selects:** `--radius-sm` (8px) cuando forman parte de un formulario estándar.
-- **Tarjetas (cards):** `--radius-md` (12px).
-- **Modales y drawers:** `--radius-lg` (16px) en esquinas superiores.
-- **Tooltips y popovers:** `--radius-xs` (4px).
-- **Avatares:** siempre `--radius-full` (999px).
-- **Skeleton loaders:** replicar exactamente el border radius del componente que reemplazan.
-
-### Regla de anidamiento
-
-Cuando un elemento con border radius contiene otro elemento con border radius, el valor del hijo debe ser menor que el del padre: radius_hijo = radius_padre - padding_contenedor.
-
-Si el resultado es negativo o cero, los elementos internos no llevan border radius. Ejemplo: una card con `--radius-md` (12px) y `padding: 16px` — los elementos internos no deben llevar border radius.
-
-**Excepción de imágenes dentro de contenedores redondeados:**
-- Imagen en esquina superior: `--radius-md` en esquinas superiores, `--radius-none` en las inferiores.
-- Imagen de fondo completa: mismo radius del contenedor en todas las esquinas.
-- Prohibido aplicar border radius directamente a imágenes que no estén dentro de un contenedor redondeado.
-
-### Relación padding-radius
-
-A mayor padding interno, mayor debe ser el border radius para mantener la proporción visual.
-
-| Tamaño de componente | Padding | Radius |
-|----------------------|---------|--------|
-| Pequeño (sm) | `--spacing-xs` (8px) | `--radius-xs` (4px) |
-| Mediano (md) | `--spacing-sm` (12px) | `--radius-sm` (8px) |
-| Grande (lg+) | `--spacing-md` (16px) o más | `--radius-md` (12px) o más |
-
-No usar `--radius-full` en componentes con padding mayor a `--spacing-md`, ya que genera una proporción visual inconsistente con el resto del sistema.
+En elementos anidados, ajusta los radios para que la composición se vea equilibrada; el radio interior suele ser menor que el exterior. No hay una fórmula fija basada en el padding. En imágenes que tocan las esquinas de un contenedor, mantén coherencia con el radio visible del contenedor.
 
 ---
 
@@ -1317,13 +1288,14 @@ El icono hereda el color del texto (`currentColor`). Usar siempre tokens semánt
 
 #### Tamaños (corregidos)
 
-| Tamaño | Font-size | Padding vertical | Padding horizontal | Gap | Border-radius |
-|--------|-----------|------------------|--------------------|-----|---------------|
-| sm | 12px | 8px | 8px | 4px | 8px |
-| md | 14px | 12px | 12px | 8px | 8px |
-| lg | 16px | 12px | 16px | 8px | 8px |
+| Tamaño | Font-size | Padding vertical | Padding horizontal | Gap |
+|--------|-----------|------------------|--------------------|-----|
+| sm | 12px | 8px | 8px | 4px |
+| md | 14px | 12px | 12px | 8px |
+| lg | 16px | 12px | 16px | 8px |
 
 Peso del texto: 400 (regular) en todos los tamaños y variantes.
+Border-radius: elegir visualmente según Figma y el tamaño del botón; no hay un radio único para todos.
 
 #### Estados por variante — valores exactos
 

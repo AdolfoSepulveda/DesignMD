@@ -288,8 +288,7 @@ Usar siempre un token. Nunca valores arbitrarios como `10px`, `15px`, `22px`.
 
 ### Border radius
 
-Un único valor de border-radius en todo el sistema: **8px** (`--radius-base`).
-No usar 4px, 12px, 16px ni border-radius: 9999px salvo que el componente lo especifique.
+No existe un radio base único ni un radio fijo por tipo de componente. Elige un token según el tamaño, la proporción y el estilo visual de cada elemento, siguiendo Figma.
 
 ### Sombras
 
@@ -303,52 +302,23 @@ No usar 4px, 12px, 16px ni border-radius: 9999px salvo que el componente lo espe
 
 ## Tokens — Border Radius
 
-El sistema define una escala progresiva de radios de esquina vinculada a tokens de diseño. Cada token corresponde a un contexto de uso específico y no debe intercambiarse arbitrariamente. Nunca usar valores numéricos directamente — siempre referenciar el token correspondiente.
-
 ### Escala
+
+No existe un radio base ni una asignación fija por tipo de componente. Elige según el tamaño, la proporción y la referencia de Figma. Como guía visual: 4px para un borde casi recto, 8px para elementos pequeños, 12px para elementos intermedios y 16–24px para elementos grandes.
 
 | Token | Valor | Uso |
 |-------|-------|-----|
-| `--radius-none` | `0px` | Tablas, separadores, líneas divisoras, imágenes a sangre, elementos que deben fusionarse con el borde del contenedor padre |
-| `--radius-xs` | `4px` | Tags, badges de estado, chips de filtro, tooltips, popovers, inputs cuando forman parte de un formulario estándar |
-| `--radius-sm` | `8px` | Botones primarios, secundarios y de texto (regla sin excepción), chips de selección, etiquetas de acción |
-| `--radius-md` | `12px` | Tarjetas (cards), modales, paneles, cards de contenido, componentes principales de la interfaz |
-| `--radius-lg` | `16px` | Cards destacadas, drawers laterales (esquinas superiores), ventanas emergentes, componentes que requieren mayor suavidad |
-| `--radius-xl` | `24px` | Hero cards, banners, secciones de bienvenida, elementos de marketing destacados |
-| `--radius-full` | `999px` | Pills, avatares, badges circulares, toggles, icon buttons, elementos visualmente circulares o semicirculares |
+| `--radius-none` | `0px` | Esquinas rectas |
+| `--radius-xs` | `4px` | Bordes prácticamente sin radio |
+| `--radius-sm` | `8px` | Elementos pequeños |
+| `--radius-md` | `12px` | Elementos de tamaño intermedio |
+| `--radius-lg` | `16px` | Elementos grandes |
+| `--radius-xl` | `24px` | Elementos grandes que admiten un radio más amplio |
+| `--radius-full` | `999px` | Pills, avatares, toggles y elementos deliberadamente circulares |
 
-### Border radius por componente
+### Composición
 
-- **Botones:** siempre `--radius-sm` (8px) sin excepción. Los icon buttons son la única excepción: usar `--radius-full` (999px).
-- **Inputs y selects:** `--radius-xs` (4px) cuando forman parte de un formulario estándar.
-- **Tarjetas (cards):** `--radius-md` (12px).
-- **Modales y drawers:** `--radius-lg` (16px) en esquinas superiores.
-- **Tooltips y popovers:** `--radius-xs` (4px).
-- **Avatares:** siempre `--radius-full` (999px).
-- **Skeleton loaders:** replicar exactamente el border radius del componente que reemplazan.
-
-### Regla de anidamiento
-
-Cuando un elemento con border radius contiene otro elemento con border radius, el valor del hijo debe ser menor que el del padre: radius_hijo = radius_padre − padding_contenedor
-
-Si el resultado es negativo o cero, los elementos internos no llevan border radius. Ejemplo: una card con `--radius-md` (12px) y `padding: 16px` — los elementos internos no deben llevar border radius.
-
-**Excepción de imágenes dentro de contenedores redondeados:**
-- Imagen en esquina superior: `--radius-md` en esquinas superiores, `--radius-none` en las inferiores.
-- Imagen de fondo completa: mismo radius del contenedor en todas las esquinas.
-- Prohibido aplicar border radius directamente a imágenes que no estén dentro de un contenedor redondeado.
-
-### Relación padding–radius
-
-A mayor padding interno, mayor debe ser el border radius para mantener la proporción visual.
-
-| Tamaño de componente | Padding | Radius |
-|----------------------|---------|--------|
-| Pequeño (sm) | `--spacing-xs` (8px) | `--radius-xs` (4px) |
-| Mediano (md) | `--spacing-sm` (12px) | `--radius-sm` (8px) |
-| Grande (lg+) | `--spacing-md` (16px) o más | `--radius-md` (12px) o más |
-
-No usar `--radius-full` en componentes con padding mayor a `--spacing-md`, ya que genera una proporción visual inconsistente con el resto del sistema.
+En elementos anidados, ajusta los radios para que la composición se vea equilibrada; el radio interior suele ser menor que el exterior. No hay una fórmula fija basada en el padding. En imágenes que tocan las esquinas de un contenedor, mantén coherencia con el radio visible del contenedor.
 
 ---
 
@@ -441,7 +411,7 @@ El icono hereda el color del texto (`currentColor`). Usar siempre tokens semánt
 | md | 14px | `--spacing-sm` (12px) | `--spacing-md` (16px) | `--spacing-xs` (8px) |
 | lg | 16px | `--spacing-md` (16px) | `--spacing-lg` (20px) | `--spacing-xs` (8px) |
 
-Border-radius: 8px en todos los tamaños y variantes.
+Border-radius: elegir el token según el tamaño y el estilo visual del botón en Figma; no hay un valor único para todos los tamaños y variantes.
 Peso del texto: 400 (regular) en todos los tamaños y variantes.
 
 #### Estados
@@ -804,6 +774,6 @@ Elegir la variante según la semántica (Éxito, Error, Advertencia, Informació
 | `font-size: 15px` | Solo tamaños de la escala (14px o 16px) |
 | `margin: 10px` | Usar `var(--spacing-xs)` o `var(--spacing-sm)` |
 | `font-family: Arial` | Solo Figtree |
-| `border-radius: 4px` o `16px` | Solo 8px |
+| Fijar `8px` como radio base para todo | Elegir un token según tamaño, composición y referencia visual |
 | `text-align: center` en párrafos | Siempre a la izquierda |
 | `font-weight: 500` o `700` | Solo 400 o 600 |
